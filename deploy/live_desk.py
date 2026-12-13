@@ -53,22 +53,21 @@ def parse(data: dict) -> dict:
     home = teams.get("home", {})
     away = teams.get("away", {})
 
-    if kind.endswith("HALFTIME"):
-        phase = "half-time"
-    elif kind.endswith("FIRST_HALF"):
-        phase = "first half"
-    elif kind.endswith("SECOND_HALF"):
-        phase = "second half"
-    elif kind.endswith("FULL_TIME") or kind.startswith("STATUS_FULL"):
-        phase = "full-time"
-    elif kind.startswith("STATUS_POST"):
-        phase = "full-time"
+    if kind.startswith("STATUS_POST") or "FULL_TIME" in kind:
+        phase, live = "full-time", False
+    elif kind in ("STATUS_HALFTIME", "STATUS_END_PERIOD"):
+        phase, live = "half-time", True
+    elif "FIRST_HALF" in kind:
+        phase, live = "first half", True
+    elif "SECOND_HALF" in kind:
+        phase, live = "second half", True
     elif kind.startswith("STATUS_SCHEDULED") or kind.startswith("STATUS_PRE"):
-        phase = "pre-match"
+        phase, live = "pre-match", False
     else:
-        phase = detail or "unknown"
+        phase, live = (detail or "unknown"), False
 
-    live = kind.startswith("STATUS_IN_PROGRESS") or kind.endswith("HALF") and not kind.startswith("STATUS_POST")
+    if kind in ("STATUS_HALFTIME", "STATUS_END_PERIOD"):
+        clock = "HT"
 
     stats = {"home": {}, "away": {}}
     for side in (data.get("boxscore", {}).get("teams") or []):
@@ -223,7 +222,7 @@ def main() -> int:
         write(state / "match.json", {
             "fixture": args.fixture,
             "updated_utc": utc(),
-            "state": "in" if parsed["live"] else ("post" if phase == "full-time" else "pre"),
+            "state": "post" if phase == "full-time" else ("in" if parsed["live"] else "pre"),
             "status_text": phase.title(),
             "clock": parsed["clock"],
             "home": parsed["home"],
