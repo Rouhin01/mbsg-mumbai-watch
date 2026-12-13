@@ -3,7 +3,7 @@
  "status": "live-data",
  "mode": "live-data",
  "phase": "second half",
- "clock": "64'",
+ "clock": "65'",
  "score": {
   "home": 0,
   "away": 2
@@ -12,16 +12,9 @@
  "fps": 0,
  "width": 0,
  "title": "Mumbai City vs East Bengal",
- "updated_utc": "2026-12-13T12:52:56Z",
+ "updated_utc": "2026-12-13T12:53:50Z",
  "kickoff_utc": "2026-12-13T11:30:00Z",
  "events": [
-  {
-   "clock": "52'",
-   "type": "Yellow Card",
-   "text": "Hardik Bhatt (East Bengal FC) Yellow Card at 52'",
-   "short": "Hardik Bhatt Yellow Card",
-   "team": "East Bengal FC"
-  },
   {
    "clock": "55'",
    "type": "Substitution",
@@ -35,8 +28,15 @@
    "text": "Jeakson Singh (East Bengal FC) Yellow Card at 59'",
    "short": "Jeakson Singh Yellow Card",
    "team": "East Bengal FC"
+  },
+  {
+   "clock": "62'",
+   "type": "Yellow Card",
+   "text": "Farukh Choudhary (Mumbai City FC) Yellow Card at 62'",
+   "short": "Farukh Choudhary Yellow Card",
+   "team": "Mumbai City FC"
   }
  ],
- "message": "Second Half 64' - score and event desk live. Video ingest runs on the replay feed.",
+ "message": "Second Half 65' - score and event desk live. Video ingest runs on the replay feed.",
  "started_utc": ""
 }
