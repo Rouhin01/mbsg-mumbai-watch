@@ -225,6 +225,7 @@ def main() -> int:
     ap.add_argument("--width", type=int, default=960)
     ap.add_argument("--serve", type=int, default=8080)
     ap.add_argument("--minutes", type=int, default=200)
+    ap.add_argument("--light", action="store_true", help="accepted for compatibility; no effect")
     ap.add_argument("--no-upload", action="store_true")
     args = ap.parse_args()
 
