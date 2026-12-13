@@ -1,9 +1,9 @@
 {
  "fixture": "mcfc-ebfc-20261213",
- "updated_utc": "2026-12-13T13:05:41Z",
+ "updated_utc": "2026-12-13T13:06:36Z",
  "state": "in",
  "status_text": "Second Half",
- "clock": "76'",
+ "clock": "77'",
  "home": {
   "name": "Mumbai City",
   "abbr": "MCFC",
@@ -76,13 +76,6 @@
    "type": "Yellow Card",
    "text": "Hardik Bhatt (East Bengal FC) Yellow Card at 52'",
    "short": "Hardik Bhatt Yellow Card",
-   "team": "East Bengal FC"
-  },
-  {
-   "clock": "55'",
-   "type": "Substitution",
-   "text": "Anwar Ali (East Bengal FC) Substitution at 55'",
-   "short": "Anwar Ali Substitution",
    "team": "East Bengal FC"
   },
   {
