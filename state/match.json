@@ -1,6 +1,6 @@
 {
  "fixture": "mcfc-ebfc-20261213",
- "updated_utc": "2026-12-13T12:08:26Z",
+ "updated_utc": "2026-12-13T12:09:20Z",
  "state": "in",
  "status_text": "First Half",
  "clock": "38'",
@@ -20,21 +20,21 @@
    "offsides": "1",
    "wonCorners": "1",
    "saves": "1",
-   "possessionPct": "57.9",
+   "possessionPct": "58.5",
    "totalShots": "3",
-   "accuratePasses": "158",
-   "totalPasses": "189",
+   "accuratePasses": "169",
+   "totalPasses": "200",
    "passPct": "80"
   },
   "away": {
-   "foulsCommitted": "3",
+   "foulsCommitted": "4",
    "offsides": "1",
    "wonCorners": "2",
-   "possessionPct": "42.1",
+   "possessionPct": "41.5",
    "totalShots": "5",
    "shotsOnTarget": "3",
-   "accuratePasses": "106",
-   "totalPasses": "133",
+   "accuratePasses": "111",
+   "totalPasses": "139",
    "passPct": "80"
   }
  },
