@@ -1,9 +1,9 @@
 {
  "fixture": "mcfc-ebfc-20261213",
- "updated_utc": "2026-12-13T12:52:56Z",
+ "updated_utc": "2026-12-13T12:53:50Z",
  "state": "in",
  "status_text": "Second Half",
- "clock": "64'",
+ "clock": "65'",
  "home": {
   "name": "Mumbai City",
   "abbr": "MCFC",
@@ -34,10 +34,10 @@
    "offsides": "1",
    "wonCorners": "3",
    "possessionPct": "37.2",
-   "totalShots": "7",
+   "totalShots": "8",
    "shotsOnTarget": "3",
    "accuratePasses": "161",
-   "totalPasses": "203",
+   "totalPasses": "202",
    "passPct": "80"
   }
  },
@@ -90,6 +90,13 @@
    "text": "Jeakson Singh (East Bengal FC) Yellow Card at 59'",
    "short": "Jeakson Singh Yellow Card",
    "team": "East Bengal FC"
+  },
+  {
+   "clock": "62'",
+   "type": "Yellow Card",
+   "text": "Farukh Choudhary (Mumbai City FC) Yellow Card at 62'",
+   "short": "Farukh Choudhary Yellow Card",
+   "team": "Mumbai City FC"
   }
  ]
 }
