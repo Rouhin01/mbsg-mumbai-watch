@@ -31,4 +31,4 @@ jobs:
       - name: Run desk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python deploy/live_desk.py --minutes "${{ github.event.inputs.minutes || '170' }}" --commit-every 90
+        run: python deploy/live_desk.py --minutes "${{ github.event.inputs.minutes || '170' }}" --commit-every 45
