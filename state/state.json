@@ -3,7 +3,7 @@
  "status": "live-data",
  "mode": "live-data",
  "phase": "second half",
- "clock": "78'",
+ "clock": "79'",
  "score": {
   "home": 0,
   "away": 2
@@ -12,31 +12,31 @@
  "fps": 0,
  "width": 0,
  "title": "Mumbai City vs East Bengal",
- "updated_utc": "2026-12-13T13:07:30Z",
+ "updated_utc": "2026-12-13T13:08:24Z",
  "kickoff_utc": "2026-12-13T11:30:00Z",
  "events": [
   {
-   "clock": "76'",
+   "clock": "75'",
    "type": "Substitution",
-   "text": "Noufal Noufal (Mumbai City FC) Substitution at 76'",
-   "short": "Noufal Noufal Substitution",
-   "team": "Mumbai City FC"
-  },
-  {
-   "clock": "76'",
-   "type": "Substitution",
-   "text": "Rohit Danu (East Bengal FC) Substitution at 76'",
+   "text": "Rohit Danu (East Bengal FC) Substitution at 75'",
    "short": "Rohit Danu Substitution",
    "team": "East Bengal FC"
   },
   {
-   "clock": "76'",
+   "clock": "75'",
    "type": "Substitution",
-   "text": "David Lalhlansanga (East Bengal FC) Substitution at 76'",
+   "text": "David Lalhlansanga (East Bengal FC) Substitution at 75'",
    "short": "David Lalhlansanga Substitution",
    "team": "East Bengal FC"
+  },
+  {
+   "clock": "75'",
+   "type": "Substitution",
+   "text": "Noufal Noufal (Mumbai City FC) Substitution at 75'",
+   "short": "Noufal Noufal Substitution",
+   "team": "Mumbai City FC"
   }
  ],
- "message": "Second Half 78' - score and event desk live. Video ingest runs on the replay feed.",
+ "message": "Second Half 79' - score and event desk live. Video ingest runs on the replay feed.",
  "started_utc": ""
 }
