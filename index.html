@@ -57,6 +57,7 @@
   const owner = parts[0];
   const repo = location.pathname.split('/').filter(Boolean)[0] || '';
   const base = repo ? `https://raw.githubusercontent.com/${owner}/${repo}/main/state` : '';
+  const api = repo ? `https://api.github.com/repos/${owner}/${repo}/contents/state/state.json?ref=main` : '';
   const hero = document.getElementById('hero');
   let lastStamp = 0;
 
@@ -73,9 +74,21 @@
 
   async function tick(){
     try{
-      const res = await fetch(`${base}/state.json?t=${Date.now()}`, {cache:'no-store'});
-      if(!res.ok) throw new Error(res.status);
-      const s = await res.json();
+      let s = null;
+      if(api){
+        try{
+          const r = await fetch(`${api}&t=${Date.now()}`, {cache:'no-store'});
+          if(r.ok){
+            const j = await r.json();
+            s = JSON.parse(atob((j.content||'').replace(/\s/g,'')));
+          }
+        }catch(e){}
+      }
+      if(!s){
+        const res = await fetch(`${base}/state.json?t=${Date.now()}`, {cache:'no-store'});
+        if(!res.ok) throw new Error(res.status);
+        s = await res.json();
+      }
       const chip = document.getElementById('status');
       const st = s.status || 'unknown';
       chip.textContent = st;
@@ -103,7 +116,7 @@
     }
   }
   tick();
-  setInterval(tick, 30000);
+  setInterval(tick, 90000);
 })();
 </script>
 </body>
