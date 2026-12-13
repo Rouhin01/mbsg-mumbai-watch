@@ -3,7 +3,7 @@
  "status": "live-data",
  "mode": "live-data",
  "phase": "second half",
- "clock": "90'+3'",
+ "clock": "90'+4'",
  "score": {
   "home": 0,
   "away": 2
@@ -12,16 +12,9 @@
  "fps": 0,
  "width": 0,
  "title": "Mumbai City vs East Bengal",
- "updated_utc": "2026-12-13T13:22:53Z",
+ "updated_utc": "2026-12-13T13:23:54Z",
  "kickoff_utc": "2026-12-13T11:30:00Z",
  "events": [
-  {
-   "clock": "75'",
-   "type": "Substitution",
-   "text": "David Lalhlansanga (East Bengal FC) Substitution at 75'",
-   "short": "David Lalhlansanga Substitution",
-   "team": "East Bengal FC"
-  },
   {
    "clock": "75'",
    "type": "Substitution",
@@ -35,8 +28,15 @@
    "text": "Danish Farooq Bhat (East Bengal FC) Substitution at 81'",
    "short": "Danish Farooq Bhat Substitution",
    "team": "East Bengal FC"
+  },
+  {
+   "clock": "90'+2'",
+   "type": "Yellow Card",
+   "text": "Sergio Llamas (Mumbai City FC) Yellow Card at 90'+2'",
+   "short": "Sergio Llamas Yellow Card",
+   "team": "Mumbai City FC"
   }
  ],
- "message": "Second Half 90'+3' - score and event desk live. Video ingest runs on the replay feed.",
+ "message": "Second Half 90'+4' - score and event desk live. Video ingest runs on the replay feed.",
  "started_utc": ""
 }
