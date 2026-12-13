@@ -184,7 +184,7 @@
     const h = Math.floor(s/3600), m = Math.floor(s%3600/60);
     return h ? `${h}h ${String(m).padStart(2,'0')}m` : `${m}m`;
   };
-  const label = st => ({scheduled:'ARMED',starting:'ARMED',recording:'LIVE',finished:'COMPLETE','stream-ended':'ENDED',error:'ERROR'}[st] || (st||'—').toUpperCase());
+  const label = st => ({scheduled:'ARMED',starting:'ARMED',recording:'LIVE','live-data':'LIVE · DATA',finished:'COMPLETE','stream-ended':'ENDED',error:'ERROR'}[st] || (st||'—').toUpperCase());
 
   async function load(name){
     if(apiRoot){

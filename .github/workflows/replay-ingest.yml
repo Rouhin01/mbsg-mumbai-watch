@@ -1,0 +1,49 @@
+name: replay-ingest
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Finished match video
+        required: false
+        default: https://www.youtube.com/watch?v=BFg89hcudy4
+      at:
+        description: Match minutes for full-res stills, e.g. 12:30,67:10
+        required: false
+        default: ""
+  schedule:
+    - cron: "30 13 13 12 *"
+    - cron: "20 14 13 12 *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: replay-ingest
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -q yt-dlp
+      - name: Ingest replay
+        run: |
+          python deploy/replay.py \
+            --url "${{ github.event.inputs.url || 'https://www.youtube.com/watch?v=BFg89hcudy4' }}" \
+            --at "${{ github.event.inputs.at }}"
+      - name: Publish
+        run: |
+          git config user.name opti-desk
+          git config user.email opti-desk@users.noreply.github.com
+          git add -A state
+          git diff --cached --quiet || git commit -q -m "replay ingest $(date -u +%H:%M)"
+          git push -q
