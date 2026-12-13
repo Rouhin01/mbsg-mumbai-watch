@@ -3,7 +3,7 @@
  "status": "live-data",
  "mode": "live-data",
  "phase": "second half",
- "clock": "67'",
+ "clock": "68'",
  "score": {
   "home": 0,
   "away": 2
@@ -12,16 +12,9 @@
  "fps": 0,
  "width": 0,
  "title": "Mumbai City vs East Bengal",
- "updated_utc": "2026-12-13T12:56:34Z",
+ "updated_utc": "2026-12-13T12:57:28Z",
  "kickoff_utc": "2026-12-13T11:30:00Z",
  "events": [
-  {
-   "clock": "55'",
-   "type": "Substitution",
-   "text": "Anwar Ali (East Bengal FC) Substitution at 55'",
-   "short": "Anwar Ali Substitution",
-   "team": "East Bengal FC"
-  },
   {
    "clock": "59'",
    "type": "Yellow Card",
@@ -35,8 +28,15 @@
    "text": "Farukh Choudhary (Mumbai City FC) Yellow Card at 62'",
    "short": "Farukh Choudhary Yellow Card",
    "team": "Mumbai City FC"
+  },
+  {
+   "clock": "67'",
+   "type": "Substitution",
+   "text": "Raynier Fernandes (East Bengal FC) Substitution at 67'",
+   "short": "Raynier Fernandes Substitution",
+   "team": "East Bengal FC"
   }
  ],
- "message": "Second Half 67' - score and event desk live. Video ingest runs on the replay feed.",
+ "message": "Second Half 68' - score and event desk live. Video ingest runs on the replay feed.",
  "started_utc": ""
 }
