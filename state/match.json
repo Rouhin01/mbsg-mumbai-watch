@@ -1,9 +1,9 @@
 {
  "fixture": "mcfc-ebfc-20261213",
- "updated_utc": "2026-12-13T12:57:28Z",
+ "updated_utc": "2026-12-13T12:58:23Z",
  "state": "in",
  "status_text": "Second Half",
- "clock": "68'",
+ "clock": "69'",
  "home": {
   "name": "Mumbai City",
   "abbr": "MCFC",
@@ -24,12 +24,12 @@
    "possessionPct": "64.5",
    "totalShots": "9",
    "shotsOnTarget": "2",
-   "accuratePasses": "319",
-   "totalPasses": "375",
+   "accuratePasses": "322",
+   "totalPasses": "378",
    "passPct": "90"
   },
   "away": {
-   "foulsCommitted": "11",
+   "foulsCommitted": "12",
    "yellowCards": "2",
    "offsides": "1",
    "wonCorners": "3",
@@ -37,8 +37,8 @@
    "possessionPct": "35.5",
    "totalShots": "8",
    "shotsOnTarget": "3",
-   "accuratePasses": "161",
-   "totalPasses": "203",
+   "accuratePasses": "162",
+   "totalPasses": "204",
    "passPct": "80"
   }
  },
@@ -100,9 +100,9 @@
    "team": "Mumbai City FC"
   },
   {
-   "clock": "67'",
+   "clock": "66'",
    "type": "Substitution",
-   "text": "Raynier Fernandes (East Bengal FC) Substitution at 67'",
+   "text": "Raynier Fernandes (East Bengal FC) Substitution at 66'",
    "short": "Raynier Fernandes Substitution",
    "team": "East Bengal FC"
   }
