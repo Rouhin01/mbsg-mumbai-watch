@@ -1,9 +1,9 @@
 {
  "fixture": "mcfc-ebfc-20261213",
- "updated_utc": "2026-12-13T13:24:48Z",
+ "updated_utc": "2026-12-13T13:25:42Z",
  "state": "in",
  "status_text": "Second Half",
- "clock": "90'+5'",
+ "clock": "90'+6'",
  "home": {
   "name": "Mumbai City",
   "abbr": "MCFC",
@@ -21,11 +21,11 @@
    "offsides": "4",
    "wonCorners": "4",
    "saves": "3",
-   "possessionPct": "67",
+   "possessionPct": "66.9",
    "totalShots": "15",
    "shotsOnTarget": "2",
-   "accuratePasses": "431",
-   "totalPasses": "508",
+   "accuratePasses": "436",
+   "totalPasses": "514",
    "passPct": "80"
   },
   "away": {
@@ -34,11 +34,11 @@
    "offsides": "1",
    "wonCorners": "4",
    "saves": "1",
-   "possessionPct": "33",
-   "totalShots": "12",
+   "possessionPct": "33.1",
+   "totalShots": "13",
    "shotsOnTarget": "5",
-   "accuratePasses": "188",
-   "totalPasses": "245",
+   "accuratePasses": "191",
+   "totalPasses": "249",
    "passPct": "80"
   }
  },
@@ -132,6 +132,20 @@
    "type": "Yellow Card",
    "text": "Sergio Llamas (Mumbai City FC) Yellow Card at 90'+2'",
    "short": "Sergio Llamas Yellow Card",
+   "team": "Mumbai City FC"
+  },
+  {
+   "clock": "90'+4'",
+   "type": "Substitution",
+   "text": "Bijay Chhetri (Mumbai City FC) Substitution at 90'+4'",
+   "short": "Bijay Chhetri Substitution",
+   "team": "Mumbai City FC"
+  },
+  {
+   "clock": "90'+4'",
+   "type": "Substitution",
+   "text": "Hadrian Benavenuto Dos Santos (Mumbai City FC) Substitution at 90'+4'",
+   "short": "Hadrian Benavenuto Dos Santos Su",
    "team": "Mumbai City FC"
   }
  ]
