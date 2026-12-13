@@ -1,0 +1,25 @@
+{
+ "updated_utc": "2026-12-13T09:53:44Z",
+ "state": "pre",
+ "status_text": "12/13 - 6:30 AM EST",
+ "detail": "Sun, December 13th at 6:30 AM EST",
+ "clock": "",
+ "home": {
+  "name": "Mumbai City ",
+  "abbr": "MCFC",
+  "score": null,
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18002.png"
+ },
+ "away": {
+  "name": "East Bengal",
+  "abbr": "EBFC",
+  "score": null,
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8897.png"
+ },
+ "stats": {
+  "home": {},
+  "away": {}
+ },
+ "events": [],
+ "fixture": "mcfc-ebfc-20261213"
+}
