@@ -1,9 +1,9 @@
 {
  "fixture": "mcfc-ebfc-20261213",
- "updated_utc": "2026-12-13T11:55:42Z",
+ "updated_utc": "2026-12-13T11:56:36Z",
  "state": "in",
  "status_text": "First Half",
- "clock": "25'",
+ "clock": "26'",
  "home": {
   "name": "Mumbai City",
   "abbr": "MCFC",
@@ -12,7 +12,7 @@
  "away": {
   "name": "East Bengal",
   "abbr": "EBFC",
-  "score": 1
+  "score": 2
  },
  "stats": {
   "home": {
@@ -20,18 +20,18 @@
    "offsides": "1",
    "wonCorners": "1",
    "saves": "1",
-   "possessionPct": "53.5",
+   "possessionPct": "53.7",
    "totalShots": "2",
-   "accuratePasses": "88",
-   "totalPasses": "108",
+   "accuratePasses": "89",
+   "totalPasses": "109",
    "passPct": "80"
   },
   "away": {
    "foulsCommitted": "3",
    "wonCorners": "2",
-   "possessionPct": "46.5",
-   "totalShots": "3",
-   "shotsOnTarget": "2",
+   "possessionPct": "46.3",
+   "totalShots": "4",
+   "shotsOnTarget": "3",
    "accuratePasses": "71",
    "totalPasses": "91",
    "passPct": "80"
@@ -43,6 +43,13 @@
    "type": "Goal",
    "text": "Dani Ram\u00edrez (East Bengal FC) Goal at 19'",
    "short": "Dani Ram\u00edrez Goal",
+   "team": "East Bengal FC"
+  },
+  {
+   "clock": "24'",
+   "type": "Goal",
+   "text": "\u0141ukasz Piotr Zwoli\u0144ski (East Bengal FC) Goal at 24'",
+   "short": "\u0141ukasz Piotr Zwoli\u0144ski Goal",
    "team": "East Bengal FC"
   }
  ]
