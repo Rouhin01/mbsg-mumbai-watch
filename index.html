@@ -268,7 +268,7 @@
     }
   }
   tick();
-  setInterval(tick, 90000);
+  setInterval(tick, 120000);
 
   if ('serviceWorker' in navigator) {
     addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => null));
