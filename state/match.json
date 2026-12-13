@@ -1,9 +1,9 @@
 {
  "fixture": "mcfc-ebfc-20261213",
- "updated_utc": "2026-12-13T12:24:00Z",
- "state": "pre",
+ "updated_utc": "2026-12-13T12:24:40Z",
+ "state": "in",
  "status_text": "Half-Time",
- "clock": "45'+3'",
+ "clock": "HT",
  "home": {
   "name": "Mumbai City",
   "abbr": "MCFC",
