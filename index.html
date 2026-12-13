@@ -237,10 +237,10 @@
       const st = s.status || 'unknown';
       const chip = document.getElementById('status');
       chip.textContent = label(st);
-      chip.className = 'chip ' + (st==='recording'?'live':st==='error'?'err':(st==='scheduled'||st==='starting')?'armed':'wait');
+      chip.className = 'chip ' + ((st==='recording'||st==='live-data')?'live':st==='error'?'err':(st==='scheduled'||st==='starting')?'armed':'wait');
 
-      document.getElementById('badgeText').textContent = st==='recording' ? 'LIVE FEED' : (st==='scheduled'||st==='starting') ? 'STANDBY' : label(st);
-      document.getElementById('frames').textContent = (s.frames ?? 0).toLocaleString('en-IN');
+      document.getElementById('badgeText').textContent = st==='recording' ? 'LIVE FEED' : st==='live-data' ? 'LIVE · DATA DESK' : (st==='scheduled'||st==='starting') ? 'STANDBY' : label(st);
+      document.getElementById('frames').textContent = (s.mode==='live-data') ? '—' : (s.frames ?? 0).toLocaleString('en-IN');
       document.getElementById('elapsed').textContent = s.elapsed ? dur(s.elapsed) : '—';
       document.getElementById('updated').textContent = ist(s.updated_utc);
       if(s.message) document.getElementById('note').textContent = s.message;
@@ -252,7 +252,7 @@
         hero.src = `${base}/frame_3.jpg?t=${stamp}`;
       }
       const ageEl = document.getElementById('age');
-      if(st==='recording' || st==='finished' || st==='stream-ended'){
+      if(st==='recording' || st==='live-data' || st==='finished' || st==='stream-ended'){
         const mins = Math.round((Date.now()-stamp)/60000);
         ageEl.innerHTML = mins < 1 ? 'live' : `${mins} <small>min</small>`;
       } else {
@@ -268,7 +268,7 @@
     }
   }
   tick();
-  setInterval(tick, 120000);
+  setInterval(tick, 45000);
 
   if ('serviceWorker' in navigator) {
     addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => null));

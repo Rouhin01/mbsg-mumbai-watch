@@ -1,0 +1,32 @@
+name: live-desk
+
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: Minutes to keep the desk live
+        required: false
+        default: "170"
+  schedule:
+    - cron: "18 11 13 12 *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-desk
+  cancel-in-progress: false
+
+jobs:
+  desk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run desk
+        run: python deploy/live_desk.py --minutes "${{ github.event.inputs.minutes || '170' }}"
