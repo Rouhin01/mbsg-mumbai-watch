@@ -1,0 +1,56 @@
+name: match-capture
+
+on:
+  workflow_dispatch:
+    inputs:
+      stream:
+        description: Primary YouTube stream
+        required: false
+        default: https://www.youtube.com/watch?v=BFg89hcudy4
+      fallback:
+        description: Fallback stream
+        required: false
+        default: https://www.youtube.com/watch?v=WyZORO7BwC8
+      duration:
+        description: Seconds to record
+        required: false
+        default: "8400"
+  schedule:
+    - cron: "15 11 13 12 *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: match-capture
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 190
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+
+      - name: Install yt-dlp
+        run: pip install -q -U "yt-dlp[default]"
+
+      - name: Capture
+        env:
+          PUSH_STATE: "1"
+        run: |
+          python deploy/capture.py \
+            --stream "${{ inputs.stream || 'https://www.youtube.com/watch?v=BFg89hcudy4' }}" \
+            --fallback "${{ inputs.fallback || 'https://www.youtube.com/watch?v=WyZORO7BwC8' }}" \
+            --duration "${{ inputs.duration || '8400' }}"
