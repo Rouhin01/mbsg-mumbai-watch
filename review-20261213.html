@@ -60,6 +60,38 @@
   .tagline{font-size:10px;letter-spacing:3px;color:var(--silver);text-transform:uppercase}
   .tagline b{color:var(--green)}
   .pow{margin-top:8px;font-size:8.5px;letter-spacing:2.4px;color:#4d5a68;text-transform:uppercase}
+
+  .pitchwrap{display:grid;grid-template-columns:1fr 130px;gap:16px;align-items:start;margin-top:14px}
+  .pitch{position:relative;width:100%;aspect-ratio:68/96;border-radius:12px;overflow:hidden;
+    background:radial-gradient(120% 80% at 50% 0%,#123021,#0b1d15 60%,#081410);
+    border:1px solid #1e3a2b;box-shadow:inset 0 0 60px rgba(0,0,0,.55)}
+  .pline{position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(255,255,255,.10)}
+  .pcircle{position:absolute;left:50%;top:50%;width:26%;aspect-ratio:1;transform:translate(-50%,-50%);
+    border:1px solid rgba(255,255,255,.10);border-radius:50%}
+  .pbox{position:absolute;left:50%;transform:translateX(-50%);width:56%;height:16%;
+    border:1px solid rgba(255,255,255,.10)}
+  .pbox.top{top:0;border-top:none}
+  .pbox.bottom{bottom:0;border-bottom:none}
+  .pgoal{position:absolute;left:50%;transform:translateX(-50%);width:26%;height:3.4%;
+    border:1px solid rgba(255,255,255,.14)}
+  .pgoal.top{top:0;border-top:none}
+  .pgoal.bottom{bottom:0;border-bottom:none}
+  .pl{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;width:78px}
+  .dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;font-weight:800;
+    color:#04120b;background:#8fe7b6;border:2px solid rgba(0,0,0,.25)}
+  .dot.gk{background:#f5b544}
+  .dot.df{background:#9fd8ff}
+  .dot.wb{background:#7fe3c0}
+  .dot.cm{background:#c9b8ff}
+  .dot.am{background:#25e06e;box-shadow:0 0 0 4px rgba(37,224,110,.18)}
+  .dot.cf{background:#ff9c9c}
+  .nm{font-size:8.5px;letter-spacing:.2px;color:#dbe4ec;background:rgba(4,10,7,.72);
+    padding:1px 4px;border-radius:3px;white-space:nowrap;max-width:86px;overflow:hidden;text-overflow:ellipsis}
+  .legend{font-size:10px;color:#8b98a6;display:flex;flex-direction:column;gap:7px;padding-top:6px}
+  .legend i.sw{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+  .sw.gk{background:#f5b544}.sw.df{background:#9fd8ff}.sw.wb{background:#7fe3c0}
+  .sw.cm{background:#c9b8ff}.sw.am{background:#25e06e}.sw.cf{background:#ff9c9c}
+  @media(max-width:640px){.pitchwrap{grid-template-columns:1fr}.legend{flex-direction:row;flex-wrap:wrap;gap:10px}}
   @media print{body{background:#fff;color:#111}.wrap{max-width:none}.hero,.point,.kpi{background:#f6f8fa;border-color:#dfe5ea}h2{color:#0a7a3d}p,.point p{color:#222}.tl li{border-color:#e6eaee}td,th{border-color:#e6eaee}tbody tr:nth-child(even){background:#fafbfc}}
   @media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr)}.score{font-size:32px}.team{font-size:16px}}
 </style>
@@ -118,6 +150,53 @@
     <li><span class="m">90+2'</span><span class="t">Yellow</span><span>Sergio Llamas (Mumbai City)</span></li>
     <li><span class="m">90+4'</span><span class="t">Subs</span><span>Mumbai: Bijay Chhetri and Hadrian on.</span></li>
   </ul>
+
+
+  <h2>Mumbai City · starting shape <span>· 3-4-1-2</span></h2>
+  <p>Three centre-backs, two wing-backs, a double pivot, one attacking midfielder behind two forwards. East Bengal set up 4-4-2 against it, and their front two combined for both goals.</p>
+
+  <div class="pitchwrap">
+    <div class="pitch">
+      <div class="pline halfway"></div>
+      <div class="pcircle"></div>
+      <div class="pbox top"></div>
+      <div class="pbox bottom"></div>
+      <div class="pgoal top"></div>
+      <div class="pgoal bottom"></div>
+
+      <div class="pl" style="left:50%;top:91%"><span class="dot gk">89</span><span class="nm">Sibi</span></div>
+
+      <div class="pl" style="left:27%;top:76%"><span class="dot">5</span><span class="nm">Delgado</span></div>
+      <div class="pl" style="left:50%;top:79%"><span class="dot">27</span><span class="nm">N. Rodrigues</span></div>
+      <div class="pl" style="left:73%;top:76%"><span class="dot">4</span><span class="nm">Cirkovic</span></div>
+
+      <div class="pl" style="left:11%;top:54%"><span class="dot wb">31</span><span class="nm">Mishra</span></div>
+      <div class="pl" style="left:89%;top:54%"><span class="dot wb">7</span><span class="nm">Choudhary</span></div>
+
+      <div class="pl" style="left:37%;top:57%"><span class="dot cm">45</span><span class="nm">Zothanpuia</span></div>
+      <div class="pl" style="left:63%;top:57%"><span class="dot cm">8</span><span class="nm">Llamas</span></div>
+
+      <div class="pl" style="left:50%;top:38%"><span class="dot am">14</span><span class="nm">Bawitlung</span></div>
+
+      <div class="pl" style="left:36%;top:19%"><span class="dot cf">9</span><span class="nm">Jordán</span></div>
+      <div class="pl" style="left:64%;top:19%"><span class="dot cf">10</span><span class="nm">B. Fernandes</span></div>
+    </div>
+    <div class="legend">
+      <div><i class="sw gk"></i>Goalkeeper</div>
+      <div><i class="sw df"></i>Centre-back</div>
+      <div><i class="sw wb"></i>Wing-back</div>
+      <div><i class="sw cm"></i>Central midfield</div>
+      <div><i class="sw am"></i>Attacking midfield</div>
+      <div><i class="sw cf"></i>Forward</div>
+    </div>
+  </div>
+
+  <div class="point">
+    <h3>Reading the shape <span class="tag c">C · inference</span></h3>
+    <p>With Mishra and Choudhary as the only width, Mumbai's build-up had to go through the middle third, which is where East Bengal's four-man midfield was waiting. Both goals arrived through the centre of that structure rather than from wide areas — consistent with a back three that had no spare man once the wing-backs pushed on. The feed records positions; it does not record how high the wing-backs actually played, so treat the in-possession/out-of-possession split as a reading, not a measurement.</p>
+  </div>
+
+  <p class="src" style="margin-top:10px">XI and positional labels as recorded in the ESPN match feed. Jersey numbers are the ones listed for this fixture in the match feed. One label looks nominal rather than literal — Brandon Fernandes is listed at right forward — so treat the front two as a pairing rather than fixed roles.</p>
 
   <h2>Full match data</h2>
   <table>
