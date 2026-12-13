@@ -3,7 +3,7 @@
  "status": "live-data",
  "mode": "live-data",
  "phase": "second half",
- "clock": "68'",
+ "clock": "69'",
  "score": {
   "home": 0,
   "away": 2
@@ -12,7 +12,7 @@
  "fps": 0,
  "width": 0,
  "title": "Mumbai City vs East Bengal",
- "updated_utc": "2026-12-13T12:57:28Z",
+ "updated_utc": "2026-12-13T12:58:23Z",
  "kickoff_utc": "2026-12-13T11:30:00Z",
  "events": [
   {
@@ -30,13 +30,13 @@
    "team": "Mumbai City FC"
   },
   {
-   "clock": "67'",
+   "clock": "66'",
    "type": "Substitution",
-   "text": "Raynier Fernandes (East Bengal FC) Substitution at 67'",
+   "text": "Raynier Fernandes (East Bengal FC) Substitution at 66'",
    "short": "Raynier Fernandes Substitution",
    "team": "East Bengal FC"
   }
  ],
- "message": "Second Half 68' - score and event desk live. Video ingest runs on the replay feed.",
+ "message": "Second Half 69' - score and event desk live. Video ingest runs on the replay feed.",
  "started_utc": ""
 }
