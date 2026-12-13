@@ -1,9 +1,9 @@
 {
  "fixture": "mcfc-ebfc-20261213",
- "updated_utc": "2026-12-13T13:09:19Z",
+ "updated_utc": "2026-12-13T13:10:13Z",
  "state": "in",
  "status_text": "Second Half",
- "clock": "80'",
+ "clock": "81'",
  "home": {
   "name": "Mumbai City",
   "abbr": "MCFC",
@@ -22,7 +22,7 @@
    "wonCorners": "3",
    "saves": "2",
    "possessionPct": "66.9",
-   "totalShots": "10",
+   "totalShots": "11",
    "shotsOnTarget": "2",
    "accuratePasses": "376",
    "totalPasses": "444",
