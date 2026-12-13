@@ -2,8 +2,8 @@
  "fixture": "mcfc-ebfc-20261213",
  "status": "live-data",
  "mode": "live-data",
- "phase": "second half",
- "clock": "90'+7'",
+ "phase": "full-time",
+ "clock": "",
  "score": {
   "home": 0,
   "away": 2
@@ -12,7 +12,7 @@
  "fps": 0,
  "width": 0,
  "title": "Mumbai City vs East Bengal",
- "updated_utc": "2026-12-13T13:26:37Z",
+ "updated_utc": "2026-12-13T13:27:31Z",
  "kickoff_utc": "2026-12-13T11:30:00Z",
  "events": [
   {
@@ -37,6 +37,6 @@
    "team": "Mumbai City FC"
   }
  ],
- "message": "Second Half 90'+7' - score and event desk live. Video ingest runs on the replay feed.",
+ "message": "Full-Time  - score and event desk live. Video ingest runs on the replay feed.",
  "started_utc": ""
 }
