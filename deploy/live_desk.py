@@ -98,6 +98,7 @@ def parse(data: dict) -> dict:
             "clock": (ev.get("clock") or {}).get("displayValue", ""),
             "type": (ev.get("type") or {}).get("text", ""),
             "text": ev.get("text", ""),
+            "short": ev.get("shortText", ""),
             "team": (ev.get("team") or {}).get("displayName", ""),
         })
 
@@ -171,7 +172,7 @@ def main() -> int:
     ap.add_argument("--event", default="401925390")
     ap.add_argument("--fixture", default="mcfc-ebfc-20261213")
     ap.add_argument("--minutes", type=int, default=180)
-    ap.add_argument("--interval", type=int, default=30)
+    ap.add_argument("--interval", type=int, default=25)
     ap.add_argument("--commit-every", type=int, default=240)
     ap.add_argument("--state", default="state")
     args = ap.parse_args()
@@ -211,6 +212,8 @@ def main() -> int:
             "width": 0,
             "title": "Mumbai City vs East Bengal",
             "updated_utc": utc(),
+            "kickoff_utc": "2026-12-13T11:30:00Z",
+            "events": parsed["events"][-3:],
             "message": f"{phase.title()} {parsed['clock']} - score and event desk live. Video ingest runs on the replay feed.",
         }
         if started:

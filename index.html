@@ -208,19 +208,22 @@
   }
 
   let anchor = null;
+  const KICKOFF = Date.parse('2026-12-13T11:30:00Z');
   function setClockFromState(m){
     if(!m || m.state !== 'in'){ anchor = null; return; }
     const hit = String(m.clock || '').match(/(\d+)/);
     if(!hit){ anchor = null; return; }
     const second = String(m.status_text || '').toLowerCase().indexOf('second') > -1;
     const at = Date.parse(m.updated_utc || '') || Date.now();
-    anchor = { sec: parseInt(hit[1], 10) * 60, at: at, cap: (second ? 90 : 45) * 60 };
+    const sec = parseInt(hit[1], 10) * 60;
+    anchor = { sec: sec, at: at, cap: (second ? 90 : 45) * 60, kickoffLocked: true };
   }
   setInterval(function(){
     if(!anchor) return;
     const el = document.getElementById('clock');
     if(!el) return;
-    const t = Math.min(anchor.sec + (Date.now() - anchor.at) / 1000, anchor.cap);
+    const elapsed = anchor.sec + (Date.now() - anchor.at) / 1000;
+    const t = Math.min(elapsed, anchor.cap);
     const label = Math.floor(t / 60) + "'";
     if(el.textContent !== label) el.textContent = label;
   }, 1000);
@@ -277,6 +280,12 @@
       document.getElementById('elapsed').textContent = s.elapsed ? dur(s.elapsed) : '—';
       document.getElementById('updated').textContent = ist(s.updated_utc);
       if(s.message) document.getElementById('note').textContent = s.message;
+      if(s.events && s.events.length){
+        const e = s.events[s.events.length - 1];
+        document.getElementById('note').innerHTML =
+          '<b style="color:var(--green)">' + (e.clock || '') + ' ' + (e.type || '').toUpperCase() + '</b> &middot; ' +
+          (e.short || e.text || '') + (e.team ? ' <span style="opacity:.6">(' + e.team + ')</span>' : '');
+      }
 
       const stamp = new Date(s.updated_utc||0).getTime();
       if(stamp !== lastStamp){
