@@ -150,6 +150,7 @@ def main() -> int:
     ap.add_argument("--work", default="relay-work")
     ap.add_argument("--minutes", type=int, default=200)
     ap.add_argument("--no-upload", action="store_true")
+    ap.add_argument("--live-fps", type=int, default=1, help="frames per second shown on the desk")
     ap.add_argument("--light", action="store_true", help="skip the 25 fps tier (phones)")
     ap.add_argument("--serve", type=int, default=8080, help="serve frames on this port for the phone")
     args = ap.parse_args()
@@ -191,20 +192,33 @@ def main() -> int:
         srv = ThreadingHTTPServer(("127.0.0.1", args.serve), Handler)
         threading.Thread(target=srv.serve_forever, daemon=True).start()
         latest = work / "latest.jpg"
+        stamp = work / "latest.stamp"
         def promote():
             while not uploader.stop.is_set():
                 files = sorted(live_dir.glob("live_*.jpg"))
                 if files:
+                    newest = files[-1]
                     try:
-                        shutil.copyfile(files[-1], latest)
+                        if not stamp.exists() or stamp.read_text().strip() != newest.name:
+                            tmp = work / "latest.tmp.jpg"
+                            shutil.copyfile(newest, tmp)
+                            os.replace(tmp, latest)
+                            stamp.write_text(newest.name)
                     except Exception:
                         pass
-                time.sleep(1)
+                    cutoff = time.time() - 90
+                    for old in files[:-120]:
+                        try:
+                            if old.stat().st_mtime < cutoff:
+                                old.unlink()
+                        except Exception:
+                            pass
+                time.sleep(0.4)
         threading.Thread(target=promote, daemon=True).start()
         log(f"phone link ready: http://127.0.0.1:{args.serve}/latest.jpg")
 
     tiers = {
-        "live": (f"fps=1/{args.every},scale={args.width}:-2", live_dir, "live_%06d.jpg", "3"),
+        "live": (f"fps={args.live_fps},scale={args.width}:-2", live_dir, "live_%06d.jpg", "4"),
         "proof": ("fps=2,scale=640:-2", work / "proof", "proof_%06d.jpg", "6"),
     }
     if not args.light:
