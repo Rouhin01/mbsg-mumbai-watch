@@ -1,6 +1,6 @@
 {
  "fixture": "mcfc-ebfc-20261213",
- "updated_utc": "2026-12-13T12:22:11Z",
+ "updated_utc": "2026-12-13T12:23:06Z",
  "state": "pre",
  "status_text": "Half-Time",
  "clock": "45'+3'",
@@ -22,8 +22,8 @@
    "saves": "1",
    "possessionPct": "59.8",
    "totalShots": "4",
-   "accuratePasses": "235",
-   "totalPasses": "277",
+   "accuratePasses": "234",
+   "totalPasses": "276",
    "passPct": "80"
   },
   "away": {
@@ -33,7 +33,7 @@
    "possessionPct": "40.2",
    "totalShots": "7",
    "shotsOnTarget": "3",
-   "accuratePasses": "146",
+   "accuratePasses": "147",
    "totalPasses": "183",
    "passPct": "80"
   }
