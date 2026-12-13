@@ -17,6 +17,9 @@ on:
         default: "8400"
   schedule:
     - cron: "15 11 13 12 *"
+    - cron: "25 11 13 12 *"
+    - cron: "40 11 13 12 *"
+    - cron: "55 11 13 12 *"
 
 permissions:
   contents: write
@@ -54,4 +57,5 @@ jobs:
           python deploy/capture.py \
             --stream "${{ inputs.stream || 'https://www.youtube.com/watch?v=BFg89hcudy4' }}" \
             --fallback "${{ inputs.fallback || 'https://www.youtube.com/watch?v=WyZORO7BwC8' }}" \
-            --duration "${{ inputs.duration || '8400' }}"
+            --duration "${{ inputs.duration || '8400' }}" \
+            --until 2026-12-13T14:10:00Z

@@ -127,12 +127,39 @@ def main() -> int:
     ap.add_argument("--width", type=int, default=640)
     ap.add_argument("--wait-minutes", type=int, default=25)
     ap.add_argument("--fallback", default="")
+    ap.add_argument("--until", default="")
     ap.add_argument("--commit-every", type=int, default=120)
     ap.add_argument("--work", default="work")
     ap.add_argument("--state", default="state")
     args = ap.parse_args()
 
     work = Path(args.work); state_dir = Path(args.state)
+
+    if args.until:
+        try:
+            stop_at = datetime.strptime(args.until, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+            args.duration = min(args.duration, int((stop_at - datetime.now(timezone.utc)).total_seconds()))
+        except ValueError:
+            pass
+        if args.duration <= 60:
+            log("capture window already closed")
+            return 0
+
+    prev = state_dir / "state.json"
+    if prev.exists():
+        try:
+            old = json.loads(prev.read_text())
+            status = old.get("status")
+            stamp = datetime.strptime(old.get("updated_utc", ""), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+            age = (datetime.now(timezone.utc) - stamp).total_seconds()
+            if status == "finished":
+                log("another run already completed this window; exiting")
+                return 0
+            if status == "recording" and age < 360:
+                log("another run is already recording; exiting")
+                return 0
+        except Exception:
+            pass
     frames = work / "frames"
     frames.mkdir(parents=True, exist_ok=True)
     state_dir.mkdir(parents=True, exist_ok=True)
