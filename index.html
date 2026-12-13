@@ -173,6 +173,7 @@
   const apiRoot = repo ? `https://api.github.com/repos/${owner}/${repo}/contents/state` : '';
   const hero = document.getElementById('hero');
   let lastStamp = 0;
+  let relayOn = false;
 
   const ist = s => {
     if(!s) return '—';
@@ -263,19 +264,28 @@
     }
 
     const deskOnly = document.getElementById('badgeText').textContent.indexOf('DATA') > -1;
-    hero.style.display = deskOnly ? 'none' : 'block';
+    if(relayOn){
+      hero.style.display = 'block';
+      hero.src = `./state/live.jpg?t=${Date.now()}`;
+    } else {
+      hero.style.display = deskOnly ? 'none' : 'block';
+    }
   }
 
   async function tick(){
     try{
       const s = await load('state.json');
       if(!s) throw new Error('no state');
+      let relay = null;
+      try { relay = await load('relay.json'); } catch(e){}
+      const relayAge = relay && relay.utc ? (Date.now() - Date.parse(relay.utc)) / 1000 : 1e9;
+      relayOn = relayAge < 180;
       const st = s.status || 'unknown';
       const chip = document.getElementById('status');
       chip.textContent = label(st);
       chip.className = 'chip ' + ((st==='recording'||st==='live-data')?'live':st==='error'?'err':(st==='scheduled'||st==='starting')?'armed':'wait');
 
-      document.getElementById('badgeText').textContent = st==='recording' ? 'LIVE FEED' : st==='live-data' ? 'LIVE · DATA DESK' : (st==='scheduled'||st==='starting') ? 'STANDBY' : label(st);
+      document.getElementById('badgeText').textContent = relayOn ? 'LIVE RELAY' : st==='recording' ? 'LIVE FEED' : st==='live-data' ? 'LIVE · DATA DESK' : (st==='scheduled'||st==='starting') ? 'STANDBY' : label(st);
       document.getElementById('frames').textContent = (s.mode==='live-data') ? '—' : (s.frames ?? 0).toLocaleString('en-IN');
       document.getElementById('elapsed').textContent = s.elapsed ? dur(s.elapsed) : '—';
       document.getElementById('updated').textContent = ist(s.updated_utc);
