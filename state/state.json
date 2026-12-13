@@ -3,16 +3,16 @@
  "status": "live-data",
  "mode": "live-data",
  "phase": "first half",
- "clock": "25'",
+ "clock": "26'",
  "score": {
   "home": 0,
-  "away": 1
+  "away": 2
  },
  "frames": 0,
  "fps": 0,
  "width": 0,
  "title": "Mumbai City vs East Bengal",
- "updated_utc": "2026-12-13T11:55:42Z",
+ "updated_utc": "2026-12-13T11:56:36Z",
  "kickoff_utc": "2026-12-13T11:30:00Z",
  "events": [
   {
@@ -21,8 +21,15 @@
    "text": "Dani Ram\u00edrez (East Bengal FC) Goal at 19'",
    "short": "Dani Ram\u00edrez Goal",
    "team": "East Bengal FC"
+  },
+  {
+   "clock": "24'",
+   "type": "Goal",
+   "text": "\u0141ukasz Piotr Zwoli\u0144ski (East Bengal FC) Goal at 24'",
+   "short": "\u0141ukasz Piotr Zwoli\u0144ski Goal",
+   "team": "East Bengal FC"
   }
  ],
- "message": "First Half 25' - score and event desk live. Video ingest runs on the replay feed.",
+ "message": "First Half 26' - score and event desk live. Video ingest runs on the replay feed.",
  "started_utc": ""
 }
