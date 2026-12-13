@@ -128,7 +128,7 @@
 
   <div class="fixturebar">
     <div class="fixture">MUMBAI CITY <span class="vs">VS</span> EAST BENGAL</div>
-    <div class="fixture-meta">13 Dec 2026 &middot; 17:00 IST &middot; 1 fps capture</div>
+    <div class="fixture-meta" id="fixtureMeta">13 Dec 2026 &middot; 17:00 IST &middot; live data desk</div>
   </div>
 
 
@@ -145,15 +145,15 @@
     <div class="watermark">OPTI ANALYSE</div>
   </div>
 
-  <div class="thumbs">
+  <div class="thumbs" id="thumbs">
     <img id="t1" alt="Recent frame"><img id="t2" alt="Recent frame"><img id="t3" alt="Recent frame">
   </div>
 
   <div class="grid">
-    <div class="cell"><div class="k">Frames</div><div class="v" id="frames">—</div></div>
-    <div class="cell"><div class="k">Captured</div><div class="v" id="elapsed">—</div></div>
+    <div class="cell" id="cellFrames"><div class="k">Frames</div><div class="v" id="frames">—</div></div>
+    <div class="cell" id="cellCaptured"><div class="k">Captured</div><div class="v" id="elapsed">—</div></div>
     <div class="cell"><div class="k">Updated IST</div><div class="v" id="updated">—</div></div>
-    <div class="cell"><div class="k">Lag</div><div class="v" id="age">—</div></div>
+    <div class="cell"><div class="k">Sync</div><div class="v" id="age">—</div></div>
   </div>
 
   <p class="note" id="note">Waiting for the capture runner. The recorder starts automatically at 16:45 IST.</p>
@@ -213,7 +213,8 @@
     const hit = String(m.clock || '').match(/(\d+)/);
     if(!hit){ anchor = null; return; }
     const second = String(m.status_text || '').toLowerCase().indexOf('second') > -1;
-    anchor = { sec: parseInt(hit[1], 10) * 60, at: Date.now(), cap: (second ? 96 : 46) * 60 };
+    const at = Date.parse(m.updated_utc || '') || Date.now();
+    anchor = { sec: parseInt(hit[1], 10) * 60, at: at, cap: (second ? 90 : 45) * 60 };
   }
   setInterval(function(){
     if(!anchor) return;
@@ -291,6 +292,13 @@
         ageEl.textContent = 'standby';
       }
 
+      const desk = (s.mode === 'live-data');
+      document.getElementById('thumbs').style.display = desk ? 'none' : 'grid';
+      document.getElementById('cellFrames').style.display = desk ? 'none' : 'block';
+      document.getElementById('cellCaptured').style.display = desk ? 'none' : 'block';
+      document.getElementById('fixtureMeta').innerHTML = desk
+        ? '13 Dec 2026 &middot; 17:00 IST &middot; live data desk'
+        : '13 Dec 2026 &middot; 17:00 IST &middot; 1 fps capture';
       const m = await load('match.json');
       renderMatch(m, st);
     }catch(e){
