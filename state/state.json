@@ -1,11 +1,18 @@
 {
  "fixture": "mcfc-ebfc-20261213",
- "status": "scheduled",
- "started_utc": "",
- "updated_utc": "2026-12-13T10:28:30Z",
+ "status": "live-data",
+ "mode": "live-data",
+ "phase": "first half",
+ "clock": "5'",
+ "score": {
+  "home": 0,
+  "away": 0
+ },
  "frames": 0,
- "fps": 1.0,
- "width": 640,
+ "fps": 0,
+ "width": 0,
  "title": "Mumbai City vs East Bengal",
- "message": "Recorder armed. Capture starts 16:45 IST, kickoff 17:00 IST."
+ "updated_utc": "2026-12-13T11:36:06Z",
+ "message": "First Half 5' - score and event desk live. Video ingest runs on the replay feed.",
+ "started_utc": ""
 }

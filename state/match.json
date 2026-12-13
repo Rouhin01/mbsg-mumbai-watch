@@ -1,11 +1,32 @@
 {
  "fixture": "mcfc-ebfc-20261213",
- "updated_utc": "2026-12-13T10:04:00Z",
- "state": "pre",
- "status_text": "Scheduled",
- "clock": "",
- "home": {"name": "Mumbai City", "abbr": "MCFC", "score": null},
- "away": {"name": "East Bengal", "abbr": "EBFC", "score": null},
- "stats": {"home": {}, "away": {}},
+ "updated_utc": "2026-12-13T11:36:06Z",
+ "state": "in",
+ "status_text": "First Half",
+ "clock": "5'",
+ "home": {
+  "name": "Mumbai City",
+  "abbr": "MCFC",
+  "score": 0
+ },
+ "away": {
+  "name": "East Bengal",
+  "abbr": "EBFC",
+  "score": 0
+ },
+ "stats": {
+  "home": {
+   "possessionPct": "53.6",
+   "accuratePasses": "24",
+   "totalPasses": "29",
+   "passPct": "80"
+  },
+  "away": {
+   "possessionPct": "46.4",
+   "accuratePasses": "23",
+   "totalPasses": "25",
+   "passPct": "90"
+  }
+ },
  "events": []
 }
