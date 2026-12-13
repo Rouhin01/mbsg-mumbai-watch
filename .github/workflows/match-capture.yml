@@ -50,6 +50,7 @@ jobs:
         env:
           PUSH_STATE: "1"
         run: |
+          python deploy/collector.py --event 401925390 --duration "${{ inputs.duration || '8400' }}" &
           python deploy/capture.py \
             --stream "${{ inputs.stream || 'https://www.youtube.com/watch?v=BFg89hcudy4' }}" \
             --fallback "${{ inputs.fallback || 'https://www.youtube.com/watch?v=WyZORO7BwC8' }}" \

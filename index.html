@@ -50,6 +50,21 @@
   .fixture .vs{color:var(--green);font-weight:800;padding:0 6px;font-size:11px;letter-spacing:1.5px}
   .fixture-meta{font-size:10.5px;letter-spacing:1.5px;color:var(--dim);text-transform:uppercase}
 
+
+  /* ---------- scoreboard ---------- */
+  .scorebar{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px;padding:14px 16px;
+    border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,rgba(37,224,110,.06),rgba(0,0,0,0))}
+  .sbt{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;letter-spacing:1px}
+  .sbt .sc{font-size:26px;font-variant-numeric:tabular-nums;line-height:1}
+  .sbm{text-align:center;min-width:86px}
+  .sbm .clk{font-size:15px;font-weight:800;color:var(--green);letter-spacing:1px}
+  .sbm .st{font-size:8.5px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;margin-top:2px}
+  .statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+  .stat{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 10px;text-align:center}
+  .stat .sk{font-size:8.5px;letter-spacing:1.4px;color:var(--dim);text-transform:uppercase}
+  .stat .sv{font-size:15px;font-weight:750;margin-top:3px;font-variant-numeric:tabular-nums}
+  .stat .sv span{color:var(--dim);font-weight:500;font-size:11px}
+
   /* ---------- stage ---------- */
   .stage{position:relative;margin-top:14px;border-radius:16px;overflow:hidden;border:1px solid var(--line);
     background:var(--panel);box-shadow:0 24px 60px -30px rgba(37,224,110,.35)}
@@ -110,6 +125,14 @@
     <div class="fixture-meta">13 Dec 2026 &middot; 17:00 IST &middot; 1 fps capture</div>
   </div>
 
+
+  <div class="scorebar" id="scorebar">
+    <div class="sbt"><span id="hAbbr">MCFC</span><span class="sc" id="hScore">–</span></div>
+    <div class="sbm"><div class="clk" id="clock">17:00</div><div class="st" id="stateText">Kickoff IST</div></div>
+    <div class="sbt"><span class="sc" id="aScore">–</span><span id="aAbbr">EBFC</span></div>
+  </div>
+  <div class="statrow" id="statrow" hidden></div>
+
   <div class="stage">
     <div class="badge"><span class="dot"></span><span id="badgeText">FEED</span></div>
     <img id="hero" alt="Latest captured frame">
@@ -141,7 +164,7 @@
   const owner = parts[0];
   const repo = location.pathname.split('/').filter(Boolean)[0] || '';
   const base = repo ? `https://raw.githubusercontent.com/${owner}/${repo}/main/state` : '';
-  const api  = repo ? `https://api.github.com/repos/${owner}/${repo}/contents/state/state.json?ref=main` : '';
+  const apiRoot = repo ? `https://api.github.com/repos/${owner}/${repo}/contents/state` : '';
   const hero = document.getElementById('hero');
   let lastStamp = 0;
 
@@ -157,24 +180,54 @@
   };
   const label = st => ({scheduled:'ARMED',starting:'ARMED',recording:'LIVE',finished:'COMPLETE','stream-ended':'ENDED',error:'ERROR'}[st] || (st||'—').toUpperCase());
 
+  async function load(name){
+    if(apiRoot){
+      try{
+        const r = await fetch(`${apiRoot}/${name}?ref=main&t=${Date.now()}`, {cache:'no-store'});
+        if(r.ok){
+          const j = await r.json();
+          if(j && j.content) return JSON.parse(atob(j.content.replace(/\s/g,'')));
+        }
+      }catch(e){}
+    }
+    try{
+      const r = await fetch(`${base}/${name}?t=${Date.now()}`, {cache:'no-store'});
+      if(r.ok) return await r.json();
+    }catch(e){}
+    return null;
+  }
+
+  function renderMatch(m, st){
+    if(!m) return;
+    const live = m.state === 'in' || m.state === 'post';
+    document.getElementById('hAbbr').textContent = (m.home && m.home.abbr) || 'MCFC';
+    document.getElementById('aAbbr').textContent = (m.away && m.away.abbr) || 'EBFC';
+    if(live){
+      document.getElementById('hScore').textContent = m.home && m.home.score != null ? m.home.score : '0';
+      document.getElementById('aScore').textContent = m.away && m.away.score != null ? m.away.score : '0';
+      document.getElementById('clock').textContent = m.state === 'post' ? 'FT' : (m.clock || '—');
+      document.getElementById('stateText').textContent = m.state === 'post' ? 'Full time' : 'Live';
+    } else {
+      document.getElementById('clock').textContent = '17:00';
+      document.getElementById('stateText').textContent = 'Kickoff IST';
+    }
+    const row = document.getElementById('statrow');
+    const picks = ['Possession','Shots','On target'].filter(k => m.stats && m.stats.home && m.stats.home[k] != null);
+    if(live && picks.length){
+      row.hidden = false;
+      row.innerHTML = picks.map(k => {
+        const h = m.stats.home[k], a = m.stats.away ? m.stats.away[k] : '–';
+        return `<div class="stat"><div class="sk">${k}</div><div class="sv">${h} <span>:</span> ${a}</div></div>`;
+      }).join('');
+    } else {
+      row.hidden = true;
+    }
+  }
+
   async function tick(){
     try{
-      let s = null;
-      if(api){
-        try{
-          const r = await fetch(`${api}&t=${Date.now()}`, {cache:'no-store'});
-          if(r.ok){
-            const j = await r.json();
-            s = JSON.parse(atob((j.content||'').replace(/\s/g,'')));
-          }
-        }catch(e){}
-      }
-      if(!s){
-        const res = await fetch(`${base}/state.json?t=${Date.now()}`, {cache:'no-store'});
-        if(!res.ok) throw new Error(res.status);
-        s = await res.json();
-      }
-
+      const s = await load('state.json');
+      if(!s) throw new Error('no state');
       const st = s.status || 'unknown';
       const chip = document.getElementById('status');
       chip.textContent = label(st);
@@ -192,8 +245,16 @@
         ['t1','t2','t3'].forEach((id,i)=>{ document.getElementById(id).src = `${base}/frame_${i+1}.jpg?t=${stamp}`; });
         hero.src = `${base}/frame_3.jpg?t=${stamp}`;
       }
-      const mins = Math.round((Date.now()-stamp)/60000);
-      document.getElementById('age').innerHTML = mins < 1 ? 'live' : `${mins} <small>min</small>`;
+      const ageEl = document.getElementById('age');
+      if(st==='recording' || st==='finished' || st==='stream-ended'){
+        const mins = Math.round((Date.now()-stamp)/60000);
+        ageEl.innerHTML = mins < 1 ? 'live' : `${mins} <small>min</small>`;
+      } else {
+        ageEl.textContent = 'standby';
+      }
+
+      const m = await load('match.json');
+      renderMatch(m, st);
     }catch(e){
       const chip = document.getElementById('status');
       chip.textContent = 'NO DATA'; chip.className = 'chip err';
