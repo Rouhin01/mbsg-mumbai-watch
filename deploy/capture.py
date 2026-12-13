@@ -77,6 +77,15 @@ def resolve(url: str, wait_minutes: int) -> tuple[str, str, bool]:
         time.sleep(30)
 
 
+def _stop(proc: subprocess.Popen) -> None:
+    if proc.poll() is None:
+        proc.terminate()
+        try:
+            proc.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+
+
 def write_state(state_dir: Path, data: dict) -> None:
     state_dir.mkdir(parents=True, exist_ok=True)
     tmp = state_dir / "state.json.tmp"
@@ -144,47 +153,91 @@ def main() -> int:
     write_state(state_dir, base)
     log(f"recording: {title} (live={is_live})")
 
-    cmd = [FFMPEG, "-hide_banner", "-loglevel", "error", "-nostdin", "-re",
-           "-reconnect", "1", "-reconnect_streamed", "1", "-reconnect_delay_max", "5",
-           "-i", media, "-map", "0:v:0",
-           "-vf", f"fps={args.fps},scale={args.width}:-2",
-           "-q:v", "5", "-start_number", "1",
-           "-f", "image2", str(frames / "%06d.jpg")]
+    def cmd_direct(source: str, headers: dict) -> list[str]:
+        cmd = [FFMPEG, "-hide_banner", "-loglevel", "error", "-nostdin", "-re",
+               "-reconnect", "1", "-reconnect_streamed", "1", "-reconnect_delay_max", "5"]
+        ua = headers.get("User-Agent") or ""
+        if ua:
+            cmd += ["-user_agent", ua]
+        extra = "".join(f"{k}: {v}\r\n" for k, v in headers.items() if k != "User-Agent")
+        if extra:
+            cmd += ["-headers", extra]
+        cmd += ["-i", source, "-map", "0:v:0",
+                "-vf", f"fps={args.fps},scale={args.width}:-2",
+                "-q:v", "5", "-start_number", "1",
+                "-f", "image2", str(frames / "%06d.jpg")]
+        return cmd
+
+    def cmd_pipe(url: str) -> tuple[list[subprocess.Popen], callable]:
+        fmt = "best[height<=540]/best"
+        p1 = subprocess.Popen(
+            [sys.executable, "-m", "yt_dlp", "-q", "--no-warnings", "--no-part",
+             "-f", fmt, "-o", "-", url],
+            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        p2 = subprocess.Popen(
+            [FFMPEG, "-hide_banner", "-loglevel", "error", "-nostdin", "-i", "pipe:0",
+             "-map", "0:v:0", "-vf", f"fps={args.fps},scale={args.width}:-2",
+             "-q:v", "5", "-start_number", "1",
+             "-f", "image2", str(frames / "%06d.jpg")],
+            stdin=p1.stdout)
+        p1.stdout.close()
+
+        def stop():
+            for proc in (p2, p1):
+                if proc.poll() is None:
+                    proc.terminate()
+                    try:
+                        proc.wait(timeout=10)
+                    except subprocess.TimeoutExpired:
+                        proc.kill()
+        return [p1, p2], stop
+
+    headers = {}
+    try:
+        headers = _extract(args.stream, FORMATS[0]).get("http_headers") or {}
+    except Exception:
+        pass
 
     started = time.time()
-    proc = subprocess.Popen(cmd)
+    mode = "direct"
+    proc = subprocess.Popen(cmd_direct(media, headers))
+    stop = lambda: _stop(proc)
     last_push = 0.0
-    count = 0
+    last_check = 0.0
     try:
         while time.time() - started < args.duration:
             time.sleep(5)
-            if proc.poll() is not None:
-                base.update(status="stream-ended", updated_utc=utc(),
-                            message="ffmpeg exited; stream may have ended")
-                log("ffmpeg exited")
-                break
             now = time.time()
+            alive = proc.poll() is None
+            count = len(list(frames.glob("*.jpg")))
+            if not alive or (count == 0 and now - started > 45):
+                if mode == "direct":
+                    log("direct fetch produced nothing; switching to yt-dlp pipe")
+                    _stop(proc)
+                    mode = "pipe"
+                    procs, stop = cmd_pipe(args.stream)
+                    proc = procs[-1]
+                    started = now
+                    continue
+                base.update(status="stream-ended", updated_utc=utc(),
+                            message="both fetch methods failed")
+                log("both fetch methods failed")
+                break
             if now - last_push >= args.commit_every:
                 last_push = now
                 files = sorted(frames.glob("*.jpg"))
-                count = len(files)
                 if files:
                     for idx, src in enumerate(files[-3:], start=1):
                         shutil.copyfile(src, state_dir / f"frame_{idx}.jpg")
-                base.update(frames=count, updated_utc=utc(),
-                            elapsed=int(now - started),
+                base.update(frames=len(files), updated_utc=utc(),
+                            elapsed=int(now - started), mode=mode,
                             last_frame=files[-1].name if files else "",
-                            message=f"recording, {count} frames")
+                            message=f"recording, {len(files)} frames")
                 write_state(state_dir, base)
-                push(state_dir, f"state: {count} frames")
-                log(f"{count} frames")
+                push(state_dir, f"state: {len(files)} frames")
+                log(f"{len(files)} frames ({mode})")
     finally:
-        if proc.poll() is None:
-            proc.terminate()
-            try:
-                proc.wait(timeout=15)
-            except subprocess.TimeoutExpired:
-                proc.kill()
+        stop()
 
     files = sorted(frames.glob("*.jpg"))
     base.update(status="finished", frames=len(files), updated_utc=utc(),
