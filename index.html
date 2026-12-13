@@ -266,13 +266,41 @@
     const deskOnly = document.getElementById('badgeText').textContent.indexOf('DATA') > -1;
     if(relayOn){
       hero.style.display = 'block';
-      hero.src = window.__localRelay
-        ? `http://127.0.0.1:8080/latest.jpg?t=${Date.now()}`
-        : `./state/live.jpg?t=${Date.now()}`;
+      if(!window.__localRelay) hero.src = `./state/live.jpg?t=${Date.now()}`;
     } else {
       hero.style.display = deskOnly ? 'none' : 'block';
     }
   }
+
+
+  let relayBlobUrl = null;
+  async function relayPump(){
+    const heroEl = document.getElementById('hero');
+    if(!heroEl) return;
+    const bases = ['http://127.0.0.1:8080', 'http://localhost:8080'];
+    for (const b of bases){
+      try{
+        const r = await fetch(b + '/latest.jpg?t=' + Date.now(), {cache:'no-store'});
+        if(!r.ok) continue;
+        const blob = await r.blob();
+        if(blob.size < 1200) continue;
+        const url = URL.createObjectURL(blob);
+        heroEl.src = url;
+        heroEl.style.display = 'block';
+        heroEl.hidden = false;
+        if(relayBlobUrl) URL.revokeObjectURL(relayBlobUrl);
+        relayBlobUrl = url;
+        window.__localRelay = true;
+        const chip = document.getElementById('badgeText');
+        if(chip && chip.textContent !== 'LIVE RELAY') chip.textContent = 'LIVE RELAY';
+        document.getElementById('thumbs').style.display = 'none';
+        return;
+      }catch(e){}
+    }
+    window.__localRelay = false;
+  }
+  relayPump();
+  setInterval(relayPump, 2000);
 
   async function tick(){
     try{
@@ -290,8 +318,8 @@
         clearTimeout(timer);
         localRelay = true;
       }catch(e){ localRelay = false; }
-      window.__localRelay = localRelay;
-      relayOn = localRelay || relayAge < 180;
+      window.__localRelay = localRelay || window.__localRelay;
+      relayOn = window.__localRelay || relayAge < 180;
       const st = s.status || 'unknown';
       const chip = document.getElementById('status');
       chip.textContent = label(st);
