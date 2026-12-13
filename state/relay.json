@@ -1,11 +1,11 @@
 {
- "utc": "2026-12-13T12:17:13Z",
- "sent": 9,
+ "utc": "2026-12-13T12:18:15Z",
+ "sent": 10,
  "failed": 1,
  "last_error": "HTTP Error 409: Conflict",
  "title": "LIVE (English): Mumbai City FC vs East Bengal FC | MG ISL 2026-27 2026-12-13 17:35",
  "live": true,
  "state": "running",
- "uptime_s": 682,
- "local_frames": 11
+ "uptime_s": 744,
+ "local_frames": 12
 }
