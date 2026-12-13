@@ -3,16 +3,16 @@
  "status": "live-data",
  "mode": "live-data",
  "phase": "first half",
- "clock": "19'",
+ "clock": "21'",
  "score": {
   "home": 0,
-  "away": 0
+  "away": 1
  },
  "frames": 0,
  "fps": 0,
  "width": 0,
  "title": "Mumbai City vs East Bengal",
- "updated_utc": "2026-12-13T11:50:16Z",
- "message": "First Half 19' - score and event desk live. Video ingest runs on the replay feed.",
+ "updated_utc": "2026-12-13T11:51:51Z",
+ "message": "First Half 21' - score and event desk live. Video ingest runs on the replay feed.",
  "started_utc": ""
 }
