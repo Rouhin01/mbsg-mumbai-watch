@@ -1,6 +1,6 @@
 {
  "fixture": "mcfc-ebfc-20261213",
- "updated_utc": "2026-12-13T11:53:27Z",
+ "updated_utc": "2026-12-13T11:53:52Z",
  "state": "in",
  "status_text": "First Half",
  "clock": "23'",
@@ -42,6 +42,7 @@
    "clock": "19'",
    "type": "Goal",
    "text": "Dani Ram\u00edrez (East Bengal FC) Goal at 19'",
+   "short": "Dani Ram\u00edrez Goal",
    "team": "East Bengal FC"
   }
  ]
