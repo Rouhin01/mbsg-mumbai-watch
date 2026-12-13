@@ -1,11 +1,11 @@
 {
- "utc": "2026-12-13T12:06:52Z",
- "sent": 0,
+ "utc": "2026-12-13T12:07:54Z",
+ "sent": 1,
  "failed": 0,
  "last_error": "",
  "title": "LIVE (English): Mumbai City FC vs East Bengal FC | MG ISL 2026-27 2026-12-13 17:35",
  "live": true,
  "state": "running",
- "uptime_s": 61,
- "local_frames": 0
+ "uptime_s": 124,
+ "local_frames": 1
 }
