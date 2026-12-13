@@ -1,9 +1,9 @@
 {
  "fixture": "mcfc-ebfc-20261213",
- "updated_utc": "2026-12-13T12:43:49Z",
+ "updated_utc": "2026-12-13T12:44:43Z",
  "state": "in",
  "status_text": "Second Half",
- "clock": "54'",
+ "clock": "56'",
  "home": {
   "name": "Mumbai City",
   "abbr": "MCFC",
@@ -16,12 +16,12 @@
  },
  "stats": {
   "home": {
-   "foulsCommitted": "7",
+   "foulsCommitted": "8",
    "offsides": "1",
    "wonCorners": "1",
    "saves": "1",
-   "possessionPct": "61.9",
-   "totalShots": "6",
+   "possessionPct": "61.6",
+   "totalShots": "7",
    "shotsOnTarget": "1",
    "accuratePasses": "258",
    "totalPasses": "307",
@@ -32,11 +32,11 @@
    "yellowCards": "1",
    "offsides": "1",
    "wonCorners": "2",
-   "possessionPct": "38.1",
+   "possessionPct": "38.4",
    "totalShots": "7",
    "shotsOnTarget": "3",
-   "accuratePasses": "149",
-   "totalPasses": "188",
+   "accuratePasses": "151",
+   "totalPasses": "190",
    "passPct": "80"
   }
  },
@@ -68,6 +68,13 @@
    "text": "Sahil Panwar (Mumbai City FC) Substitution at 45'",
    "short": "Sahil Panwar Substitution",
    "team": "Mumbai City FC"
+  },
+  {
+   "clock": "52'",
+   "type": "Yellow Card",
+   "text": "Hardik Bhatt (East Bengal FC) Yellow Card at 52'",
+   "short": "Hardik Bhatt Yellow Card",
+   "team": "East Bengal FC"
   }
  ]
 }
