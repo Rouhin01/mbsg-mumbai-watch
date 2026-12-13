@@ -266,7 +266,9 @@
     const deskOnly = document.getElementById('badgeText').textContent.indexOf('DATA') > -1;
     if(relayOn){
       hero.style.display = 'block';
-      hero.src = `./state/live.jpg?t=${Date.now()}`;
+      hero.src = window.__localRelay
+        ? `http://127.0.0.1:8080/latest.jpg?t=${Date.now()}`
+        : `./state/live.jpg?t=${Date.now()}`;
     } else {
       hero.style.display = deskOnly ? 'none' : 'block';
     }
@@ -279,7 +281,17 @@
       let relay = null;
       try { relay = await load('relay.json'); } catch(e){}
       const relayAge = relay && relay.utc ? (Date.now() - Date.parse(relay.utc)) / 1000 : 1e9;
-      relayOn = relayAge < 180;
+      let localRelay = false;
+      try{
+        const ctl = new AbortController();
+        const timer = setTimeout(() => ctl.abort(), 900);
+        await fetch('http://127.0.0.1:8080/latest.jpg?t=' + Date.now(),
+                    {mode:'no-cors', cache:'no-store', signal: ctl.signal});
+        clearTimeout(timer);
+        localRelay = true;
+      }catch(e){ localRelay = false; }
+      window.__localRelay = localRelay;
+      relayOn = localRelay || relayAge < 180;
       const st = s.status || 'unknown';
       const chip = document.getElementById('status');
       chip.textContent = label(st);

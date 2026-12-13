@@ -25,6 +25,7 @@ import json
 import os
 import queue
 import shutil
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import subprocess
 import sys
 import threading
@@ -149,6 +150,8 @@ def main() -> int:
     ap.add_argument("--work", default="relay-work")
     ap.add_argument("--minutes", type=int, default=200)
     ap.add_argument("--no-upload", action="store_true")
+    ap.add_argument("--light", action="store_true", help="skip the 25 fps tier (phones)")
+    ap.add_argument("--serve", type=int, default=8080, help="serve frames on this port for the phone")
     args = ap.parse_args()
 
     work = Path(args.work)
@@ -166,11 +169,40 @@ def main() -> int:
     else:
         log("upload disabled (no token or --no-upload); frames stay local")
 
+    if args.serve:
+        class Handler(SimpleHTTPRequestHandler):
+            def __init__(self, *a, **kw):
+                super().__init__(*a, directory=str(work), **kw)
+
+            def end_headers(self):
+                self.send_header("Access-Control-Allow-Origin", "*")
+                self.send_header("Cache-Control", "no-store")
+                super().end_headers()
+
+            def log_message(self, *a):
+                pass
+
+        srv = ThreadingHTTPServer(("127.0.0.1", args.serve), Handler)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        latest = work / "latest.jpg"
+        def promote():
+            while not uploader.stop.is_set():
+                files = sorted(live_dir.glob("live_*.jpg"))
+                if files:
+                    try:
+                        shutil.copyfile(files[-1], latest)
+                    except Exception:
+                        pass
+                time.sleep(1)
+        threading.Thread(target=promote, daemon=True).start()
+        log(f"phone link ready: http://127.0.0.1:{args.serve}/latest.jpg")
+
     tiers = {
         "live": (f"fps=1/{args.every},scale={args.width}:-2", live_dir, "live_%06d.jpg", "3"),
         "proof": ("fps=2,scale=640:-2", work / "proof", "proof_%06d.jpg", "6"),
-        "full": ("fps=25,scale=480:-2", work / "full", "full_%06d.jpg", "10"),
     }
+    if not args.light:
+        tiers["full"] = ("fps=25,scale=480:-2", work / "full", "full_%06d.jpg", "10")
     procs: dict[str, subprocess.Popen] = {}
     for name, (vf, out, pattern, q) in tiers.items():
         cmd = [FFMPEG, "-hide_banner", "-loglevel", "error", "-i", media,

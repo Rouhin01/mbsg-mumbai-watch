@@ -1,56 +1,44 @@
-# Opti Relay — laptop side of Opti Analyse
+# Opti Relay — Android / Termux
 
-## Why this exists
-YouTube refuses live streams to cloud machines ("Sign in to confirm you're not a bot").
-Your home or office connection is not blocked. This agent runs there, pulls the
-stream, and pushes one frame every few seconds into the Opti Analyse dashboard.
+YouTube blocks live streams to cloud machines ("Sign in to confirm you're not a bot").
+Your phone's connection is not blocked. The relay runs on the phone, reads the
+stream, and hands frames to the dashboard — either straight over loopback
+(instant, nothing uploaded) or as a low-res frame on the public desk.
 
-Tiers captured locally:
-- live:  1 frame every 20 s, uploaded → becomes the dashboard picture
-- proof: 2 frames per second, kept on disk for stills
-- full:  25 frames per second, kept on disk for clip review
+## One-time install (about 6 minutes)
+1. Install **Termux from F-Droid** — https://f-droid.org/packages/com.termux/
+   The Play Store build is abandoned and will fail.
+2. Open Termux and paste this whole block:
 
-## Windows (5 minutes)
-1. Install Python 3.11+ from python.org (tick "Add python to PATH").
-2. Install ffmpeg: open PowerShell and run
-   `winget install Gyan.FFmpeg`
-3. Install the one dependency:
-   `pip install yt-dlp`
-4. Run it (replace the URL and token):
-   `python relay.py --url "https://www.youtube.com/watch?v=BFg89hcudy4" --token ghp_yourtoken`
-
-## macOS / Linux
 ```
-brew install ffmpeg          # or: sudo apt install ffmpeg
-pip install yt-dlp
-python relay.py --url "https://www.youtube.com/watch?v=BFg89hcudy4" --token ghp_yourtoken
+pkg update -y && pkg install -y python ffmpeg
+pip install -q yt-dlp
+curl -sL https://raw.githubusercontent.com/Rouhin01/mbsg-mumbai-watch/main/relay/relay.py -o relay.py
+termux-wake-lock
 ```
+3. Turn off battery optimisation for Termux (Android Settings -> Apps -> Termux -> Battery -> Unrestricted).
 
-## Android (Termux, advanced)
+## Every match
 ```
-pkg install python ffmpeg
-pip install yt-dlp
-python relay.py --url "..." --token "..."
+python relay.py --url "https://www.youtube.com/watch?v=BFg89hcudy4" --token ghp_yourtoken --every 60 --light
 ```
+`--light` drops the 25 fps tier so the phone keeps up. Leave the window open.
+
+## What you get
+- `http://127.0.0.1:8080/latest.jpg` — fresh frame every 3 s. The dashboard picks
+  this up automatically on the same phone: badge changes to **LIVE RELAY**.
+- A 960 px frame uploaded every 60 s so the desk also works away from the phone.
+- `relay-work/proof/` — 2 fps stills on the device, for pulling exact moments later.
+
+## If the stream will not resolve
+Check the URL is the live video, not the channel page. Try the Hindi feed as a
+fallback. `--no-upload` keeps everything on the device if you do not want frames
+on the public desk at all.
 
 ## Token
-Use a fine grained personal access token: Repository access = only
-`mbsg-mumbai-watch`, Permission = Contents: Read and write.
-Do not reuse a token that has been pasted into a chat. Revoke that one.
+Fine grained token, repository access only `mbsg-mumbai-watch`, permission
+Contents: Read and write. Revoke any token that has been pasted into a chat.
 
-## What you should see
-```
-[17:34:02] resolved: Mumbai City vs East Bengal (live=True)
-[17:34:02] live tier started
-[17:34:02] proof tier started
-[17:34:03] full tier started
-[17:35:02] running 60s, uploaded 3, live frames 3
-```
-The dashboard badge switches from `LIVE · DATA DESK` to `LIVE RELAY` and the
-match picture appears under the score.
-
-## Notes
-- Frames are ~960 px wide, watermarked by the dashboard, internal use only.
-- `--no-upload` keeps everything local if you do not want frames leaving the laptop.
-- Close the window to stop; the dashboard falls back to the data desk by itself.
-- Disk: proof ~40 MB/hour, full ~250 MB/hour. Delete `relay-work` after the match.
+## Stop
+Ctrl-C, or close Termux. The dashboard falls back to the data desk on its own
+within three minutes.
