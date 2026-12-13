@@ -1,9 +1,9 @@
 {
  "fixture": "mcfc-ebfc-20261213",
- "updated_utc": "2026-12-13T13:22:53Z",
+ "updated_utc": "2026-12-13T13:23:54Z",
  "state": "in",
  "status_text": "Second Half",
- "clock": "90'+3'",
+ "clock": "90'+4'",
  "home": {
   "name": "Mumbai City",
   "abbr": "MCFC",
@@ -21,8 +21,8 @@
    "offsides": "4",
    "wonCorners": "4",
    "saves": "3",
-   "possessionPct": "67.1",
-   "totalShots": "14",
+   "possessionPct": "67",
+   "totalShots": "15",
    "shotsOnTarget": "2",
    "accuratePasses": "431",
    "totalPasses": "508",
@@ -34,11 +34,11 @@
    "offsides": "1",
    "wonCorners": "4",
    "saves": "1",
-   "possessionPct": "32.9",
+   "possessionPct": "33",
    "totalShots": "12",
    "shotsOnTarget": "5",
-   "accuratePasses": "187",
-   "totalPasses": "244",
+   "accuratePasses": "188",
+   "totalPasses": "245",
    "passPct": "80"
   }
  },
@@ -126,6 +126,13 @@
    "text": "Danish Farooq Bhat (East Bengal FC) Substitution at 81'",
    "short": "Danish Farooq Bhat Substitution",
    "team": "East Bengal FC"
+  },
+  {
+   "clock": "90'+2'",
+   "type": "Yellow Card",
+   "text": "Sergio Llamas (Mumbai City FC) Yellow Card at 90'+2'",
+   "short": "Sergio Llamas Yellow Card",
+   "team": "Mumbai City FC"
   }
  ]
 }
