@@ -1,9 +1,9 @@
 {
  "fixture": "mcfc-ebfc-20261213",
- "updated_utc": "2026-12-13T13:06:36Z",
+ "updated_utc": "2026-12-13T13:07:30Z",
  "state": "in",
  "status_text": "Second Half",
- "clock": "77'",
+ "clock": "78'",
  "home": {
   "name": "Mumbai City",
   "abbr": "MCFC",
@@ -21,12 +21,12 @@
    "offsides": "1",
    "wonCorners": "2",
    "saves": "2",
-   "possessionPct": "66.3",
-   "totalShots": "9",
+   "possessionPct": "66.8",
+   "totalShots": "10",
    "shotsOnTarget": "2",
-   "accuratePasses": "356",
-   "totalPasses": "418",
-   "passPct": "90"
+   "accuratePasses": "368",
+   "totalPasses": "434",
+   "passPct": "80"
   },
   "away": {
    "foulsCommitted": "12",
@@ -34,11 +34,11 @@
    "offsides": "1",
    "wonCorners": "3",
    "saves": "1",
-   "possessionPct": "33.7",
+   "possessionPct": "33.2",
    "totalShots": "10",
    "shotsOnTarget": "4",
-   "accuratePasses": "165",
-   "totalPasses": "208",
+   "accuratePasses": "166",
+   "totalPasses": "211",
    "passPct": "80"
   }
  },
@@ -97,6 +97,27 @@
    "type": "Substitution",
    "text": "Raynier Fernandes (East Bengal FC) Substitution at 66'",
    "short": "Raynier Fernandes Substitution",
+   "team": "East Bengal FC"
+  },
+  {
+   "clock": "76'",
+   "type": "Substitution",
+   "text": "Noufal Noufal (Mumbai City FC) Substitution at 76'",
+   "short": "Noufal Noufal Substitution",
+   "team": "Mumbai City FC"
+  },
+  {
+   "clock": "76'",
+   "type": "Substitution",
+   "text": "Rohit Danu (East Bengal FC) Substitution at 76'",
+   "short": "Rohit Danu Substitution",
+   "team": "East Bengal FC"
+  },
+  {
+   "clock": "76'",
+   "type": "Substitution",
+   "text": "David Lalhlansanga (East Bengal FC) Substitution at 76'",
+   "short": "David Lalhlansanga Substitution",
    "team": "East Bengal FC"
   }
  ]
