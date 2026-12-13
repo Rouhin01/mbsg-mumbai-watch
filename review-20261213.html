@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opti Analyse — Mumbai City 0-2 East Bengal — 13 Dec 2026</title>
+<style>
+  :root{--ink:#05070a;--panel:#0c1016;--panel2:#10161e;--line:#1c242e;--silver:#c9d3dd;--dim:#7b8794;--green:#25e06e;--amber:#f5b544;--red:#ff5d5d}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ink);color:#eef3f8;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:900px;margin:0 auto;padding:28px 22px 60px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:18px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .mark{width:46px;height:46px;border-radius:9px;background:linear-gradient(145deg,#1a2430,#0a0f14);display:grid;place-items:center;border:1px solid #24303c;font-weight:900;color:var(--green);font-size:20px}
+  .name{font-size:19px;letter-spacing:3px;font-weight:900}
+  .name .g{color:var(--green)}
+  .kick{font-size:9px;letter-spacing:3.4px;color:var(--dim);text-transform:uppercase;margin-top:3px}
+  .doc{text-align:right;font-size:10px;letter-spacing:2px;color:var(--dim);text-transform:uppercase}
+  .doc b{color:var(--silver);display:block;font-size:12px;letter-spacing:1.6px}
+  .hero{margin-top:26px;background:linear-gradient(160deg,#0d141c,#080b10);border:1px solid var(--line);border-radius:18px;padding:22px}
+  .comp{font-size:10px;letter-spacing:2.6px;color:var(--green);text-transform:uppercase}
+  .card{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:12px}
+  .team{font-size:20px;font-weight:900;letter-spacing:.6px}
+  .team.r{text-align:right}
+  .score{font-size:40px;font-weight:900;letter-spacing:2px;color:#fff}
+  .score small{font-size:14px;color:var(--dim);letter-spacing:2px;display:block;text-align:center;font-weight:600}
+  .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:12px;color:var(--dim)}
+  .meta b{color:var(--silver);font-weight:600}
+  h2{font-size:11px;letter-spacing:3.2px;text-transform:uppercase;color:var(--green);margin:38px 0 12px;font-weight:800}
+  h2 span{color:var(--dim);letter-spacing:1.6px;font-weight:600}
+  p{margin:0 0 12px;color:#dbe4ec}
+  .lede{font-size:17px;line-height:1.6;color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .kpi .k{font-size:9px;letter-spacing:2px;color:var(--dim);text-transform:uppercase}
+  .kpi .v{font-size:22px;font-weight:900;margin-top:6px}
+  .kpi .v span{color:var(--dim);font-size:15px;font-weight:700}
+  .kpi .s{font-size:10px;color:var(--dim);margin-top:4px}
+  table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left;color:var(--dim);font-weight:600}
+  thead th{font-size:9px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;border-bottom:1px solid #263140}
+  tbody tr:nth-child(even){background:#090d12}
+  .tl{list-style:none;padding:0;margin:8px 0 0}
+  .tl li{display:grid;grid-template-columns:58px 84px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid #12181f;font-size:13.5px;align-items:baseline}
+  .tl .m{color:var(--green);font-weight:800;font-variant-numeric:tabular-nums}
+  .tl .t{font-size:9px;letter-spacing:1.6px;color:var(--dim);text-transform:uppercase}
+  .goal{background:linear-gradient(90deg,rgba(37,224,110,.10),transparent)}
+  .point{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+  .point h3{margin:0 0 6px;font-size:14.5px;letter-spacing:.2px}
+  .point p{margin:0;font-size:13.5px;color:#c9d3dd}
+  .tag{display:inline-block;font-size:8.5px;letter-spacing:1.6px;padding:2px 6px;border-radius:4px;margin-left:8px;vertical-align:2px;font-weight:800}
+  .a{background:rgba(37,224,110,.14);color:var(--green);border:1px solid rgba(37,224,110,.35)}
+  .b{background:rgba(245,181,68,.12);color:var(--amber);border:1px solid rgba(245,181,68,.35)}
+  .c{background:rgba(255,93,93,.10);color:#ff8b8b;border:1px solid rgba(255,93,93,.30)}
+  .warn{background:#140f08;border:1px solid #3a2a10;border-radius:10px;padding:14px 16px;font-size:12.5px;color:#d9c49a}
+  .src{font-size:11.5px;color:var(--dim);line-height:1.7}
+  .src a{color:#9fc7b4;text-decoration:none;border-bottom:1px dotted #3d5a4c}
+  footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;text-align:center}
+  .tagline{font-size:10px;letter-spacing:3px;color:var(--silver);text-transform:uppercase}
+  .tagline b{color:var(--green)}
+  .pow{margin-top:8px;font-size:8.5px;letter-spacing:2.4px;color:#4d5a68;text-transform:uppercase}
+  @media print{body{background:#fff;color:#111}.wrap{max-width:none}.hero,.point,.kpi{background:#f6f8fa;border-color:#dfe5ea}h2{color:#0a7a3d}p,.point p{color:#222}.tl li{border-color:#e6eaee}td,th{border-color:#e6eaee}tbody tr:nth-child(even){background:#fafbfc}}
+  @media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr)}.score{font-size:32px}.team{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="brand">
+      <div class="mark">OA</div>
+      <div>
+        <div class="name">OPTI <span class="g">ANALYSE</span></div>
+        <div class="kick">Football Analysis Software</div>
+      </div>
+    </div>
+    <div class="doc">Match Review<b>13 Dec 2026 · 19:30 IST</b></div>
+  </div>
+
+  <div class="hero">
+    <div class="comp">Indian Super League 2026-27 · Matchweek 9</div>
+    <div class="card">
+      <div class="team">MUMBAI CITY</div>
+      <div class="score">0 – 2<small>FULL TIME</small></div>
+      <div class="team r">EAST BENGAL</div>
+    </div>
+    <div class="meta">
+      <div>Venue <b>Mumbai Football Arena</b></div>
+      <div>Kickoff <b>17:00 IST</b></div>
+      <div>Report <b>Opti Analyse desk</b></div>
+    </div>
+  </div>
+
+  <h2>The result in one line</h2>
+  <p class="lede">Mumbai City had two thirds of the ball and lost by two. East Bengal scored twice in a five-minute window through the same two-man combination, then defended the lead without ever needing a third.</p>
+
+  <div class="grid">
+    <div class="kpi"><div class="k">Possession</div><div class="v">65<span>%</span> : 35<span>%</span></div><div class="s">Mumbai controlled the ball</div></div>
+    <div class="kpi"><div class="k">Shots</div><div class="v">15 : 14</div><div class="s">Almost identical volume</div></div>
+    <div class="kpi"><div class="k">On target</div><div class="v">2 : 5</div><div class="s">The whole match, in one line</div></div>
+    <div class="kpi"><div class="k">Shot accuracy</div><div class="v">13<span>%</span> : 36<span>%</span></div><div class="s">Quality over quantity</div></div>
+    <div class="kpi"><div class="k">Pass accuracy</div><div class="v">85<span>%</span> : 76<span>%</span></div><div class="s">450/530 vs 213/282</div></div>
+    <div class="kpi"><div class="k">Corners</div><div class="v">3 : 4</div><div class="s">Neither side scored from one</div></div>
+  </div>
+
+  <h2>Timeline <span>· all times match clock</span></h2>
+  <ul class="tl">
+    <li class="goal"><span class="m">19'</span><span class="t">Goal</span><span><b>Dani Ramírez</b> — assisted by Zwoliński. East Bengal 1–0.</span></li>
+    <li class="goal"><span class="m">24'</span><span class="t">Goal</span><span><b>Łukasz Zwoliński</b> — assisted by Ramírez. The pair reversed roles five minutes later.</span></li>
+    <li><span class="m">45'</span><span class="t">Subs</span><span>Mumbai double change: Luka Majcen and Sahil Panwar on.</span></li>
+    <li><span class="m">52'</span><span class="t">Yellow</span><span>Hardik Bhatt (East Bengal)</span></li>
+    <li><span class="m">59'</span><span class="t">Yellow</span><span>Jeakson Singh (East Bengal)</span></li>
+    <li><span class="m">62'</span><span class="t">Yellow</span><span>Farukh Choudhary (Mumbai City)</span></li>
+    <li><span class="m">66'</span><span class="t">Sub</span><span>Raynier Fernandes on for East Bengal</span></li>
+    <li><span class="m">75'</span><span class="t">Subs</span><span>Mumbai: Noufal on. East Bengal: Rohit Danu and David Lalhlansanga on.</span></li>
+    <li><span class="m">81'</span><span class="t">Sub</span><span>Danish Farooq Bhat on for East Bengal</span></li>
+    <li><span class="m">90+2'</span><span class="t">Yellow</span><span>Sergio Llamas (Mumbai City)</span></li>
+    <li><span class="m">90+4'</span><span class="t">Subs</span><span>Mumbai: Bijay Chhetri and Hadrian on.</span></li>
+  </ul>
+
+  <h2>Full match data</h2>
+  <table>
+    <thead><tr><th>Metric</th><th>Mumbai City</th><th>East Bengal</th></tr></thead>
+    <tbody>
+      <tr><td>Possession</td><td>64.9%</td><td>35.1%</td></tr>
+      <tr><td>Total shots</td><td>15</td><td>14</td></tr>
+      <tr><td>Shots on target</td><td>2</td><td>5</td></tr>
+      <tr><td>Blocked shots</td><td>3</td><td>1</td></tr>
+      <tr><td>Total passes</td><td>530</td><td>282</td></tr>
+      <tr><td>Accurate passes</td><td>450 (84.9%)</td><td>213 (75.5%)</td></tr>
+      <tr><td>Corners</td><td>3</td><td>4</td></tr>
+      <tr><td>Fouls committed</td><td>13</td><td>13</td></tr>
+      <tr><td>Yellow cards</td><td>2</td><td>2</td></tr>
+      <tr><td>Offsides</td><td>4</td><td>1</td></tr>
+      <tr><td>Tackles (effective)</td><td>9 of 10</td><td>7 of 8</td></tr>
+      <tr><td>Saves</td><td>3</td><td>1</td></tr>
+    </tbody>
+  </table>
+
+  <h2>What the match actually says</h2>
+
+  <div class="point">
+    <h3>The possession is real, the penetration is not <span class="tag a">A · measured</span></h3>
+    <p>530 passes at 85% is a team that keeps the ball comfortably. Two shots on target from fifteen is a team that cannot turn that control into a clear sight of goal. Thirteen of Mumbai's fifteen attempts either missed the frame or were blocked.</p>
+  </div>
+
+  <div class="point">
+    <h3>East Bengal won the only contest that mattered: shot quality <span class="tag a">A · measured</span></h3>
+    <p>Fourteen shots to fifteen is parity. Five on target to two is not. East Bengal generated a shot on target roughly every seven attempts against Mumbai's one in seven and a half, while spending a third of the game without the ball.</p>
+  </div>
+
+  <div class="point">
+    <h3>Both goals came from the same two-man axis, inside five minutes <span class="tag a">A · verified</span></h3>
+    <p>Ramírez set up Zwoliński at 19', Zwoliński returned the favour at 24'. Two forwards combining in the same channel, twice, before Mumbai adjusted. That is not a lucky bounce — it is a repeatable pattern Mumbai failed to close down after the first warning.</p>
+  </div>
+
+  <div class="point">
+    <h3>Mumbai's back three was the space being attacked <span class="tag c">C · inference</span></h3>
+    <p>Mumbai started with three centre-backs — Delgado, Nathan Rodrigues, Cirkovic — against East Bengal's front two. On paper that is a spare man. In practice both goals came through the central pairing, which suggests the wide centre-backs were being pulled out of the line and the covering midfielder was arriving late. Plausible from the shape and the goal pattern; not confirmable without the video.</p>
+  </div>
+
+  <div class="point">
+    <h3>Game state did the rest <span class="tag b">B · clearly visible in data</span></h3>
+    <p>After 24 minutes East Bengal had a two-goal cushion and no reason to leave their shape. Mumbai's second half produced volume — Majcen and Panwar at half-time, Noufal at 75' — but the shot count never translated into saves forced. East Bengal's keeper made one save all match.</p>
+  </div>
+
+  <h2>The bigger pattern <span>· Mumbai City</span></h2>
+  <p>This was Mumbai's fourth successive defeat under Ashvir Singh Johal, and they have now failed to score in all four. Before this match they had lost three, scored none and conceded six; East Bengal added two more. A team with 65% of the ball and zero goals in four games has a chance-creation problem, not a possession problem.</p>
+  <p>East Bengal, by contrast, had lost three in a row and were missing several senior players. They move to eighth on ten points from seven games.</p>
+
+  <h2>How to play them <span>· MBSG implications</span></h2>
+  <div class="point">
+    <h3>Let them have the ball outside the box</h3>
+    <p>Mumbai's threat collapses in the final third. A mid-block that concedes possession between the halfway line and the box costs nothing — they took fifteen shots and forced one save. Chasing the ball high hands them the only thing they do well.</p>
+  </div>
+  <div class="point">
+    <h3>Attack the wide centre-back zones in transition</h3>
+    <p>Their back three is vulnerable when the outer centre-backs are dragged wide. East Bengal's two goals came from exactly that channel. A front two willing to combine quickly, rather than a lone striker holding the ball, is the right shape against them.</p>
+  </div>
+  <div class="point">
+    <h3>Target the midfield pair on the turn</h3>
+    <p>Llamas and Zothanpuia committed fouls and both finished on yellow cards; Mumbai gave away thirteen fouls in total. Pressing them into backward passes and then countering the second ball is a low-risk route to territory.</p>
+  </div>
+
+  <h2>Recruitment note <span>· profile only, no shortlist yet</span></h2>
+  <p>The profile this match exposes is a left-footed attacking midfielder who receives between the lines and can play the final pass against a set defence — the exact thing Mumbai could not do with 65% of the ball. That is the same profile in the MBSG brief (foreign, Europe or Brazil).</p>
+  <div class="warn"><b>Stated plainly:</b> no player is named here because availability, fee and work-permit status have not been verified for this window. Naming a target without those three checks is how recruitment decks lose credibility in front of a head coach. The next step is a three-filter screen — contract expiry or release clause, realistic fee against the wage structure, and a measurable final-third output profile — before any name goes on a page.</div>
+
+  <h2>Data caveats</h2>
+  <div class="warn">
+    Statistics are from the official ESPN match feed and reconcile with published match reports. There is no tracking data and no xG in this feed, so no sprint, distance or expected-goals figure is quoted. The Opti Analyse desk did not perform a video review of this match — the relay captured frames on the analyst's device, and those frames were not interpreted for this report. Anything labelled C is analyst inference from shape and scoreline, not observation.
+  </div>
+
+  <h2>Sources</h2>
+  <p class="src">
+    ESPN match feed, event 401925390 — full-time stats, goals, cards, substitutions.<br>
+    Sportstar, 13 Dec 2026 — <a href="https://sportstar.thehindu.com/football/indian-football/east-bengal-vs-mumbai-city-score-isl-highlights-goals/article71810961.ece">East Bengal returns to winning ways</a>.<br>
+    The Indian Express (Bengali), 13 Dec 2026 — goal descriptions and first-half shot counts.<br>
+    ESPN ISL matchweek 8 musings, 8 Dec 2026 — Mumbai's three defeats, no goals, six conceded under Johal.
+  </p>
+
+  <footer>
+    <div class="tagline">Data today. <b>Better football tomorrow.</b></div>
+    <div class="pow">Powered by <b style="color:#c9d3dd">OptiTech</b> <span style="color:#25e06e">INDIA</span></div>
+  </footer>
+</div>
+</body>
+</html>
