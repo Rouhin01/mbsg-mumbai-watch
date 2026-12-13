@@ -3,7 +3,7 @@
  "status": "live-data",
  "mode": "live-data",
  "phase": "second half",
- "clock": "77'",
+ "clock": "78'",
  "score": {
   "home": 0,
   "away": 2
@@ -12,31 +12,31 @@
  "fps": 0,
  "width": 0,
  "title": "Mumbai City vs East Bengal",
- "updated_utc": "2026-12-13T13:06:36Z",
+ "updated_utc": "2026-12-13T13:07:30Z",
  "kickoff_utc": "2026-12-13T11:30:00Z",
  "events": [
   {
-   "clock": "59'",
-   "type": "Yellow Card",
-   "text": "Jeakson Singh (East Bengal FC) Yellow Card at 59'",
-   "short": "Jeakson Singh Yellow Card",
-   "team": "East Bengal FC"
-  },
-  {
-   "clock": "62'",
-   "type": "Yellow Card",
-   "text": "Farukh Choudhary (Mumbai City FC) Yellow Card at 62'",
-   "short": "Farukh Choudhary Yellow Card",
+   "clock": "76'",
+   "type": "Substitution",
+   "text": "Noufal Noufal (Mumbai City FC) Substitution at 76'",
+   "short": "Noufal Noufal Substitution",
    "team": "Mumbai City FC"
   },
   {
-   "clock": "66'",
+   "clock": "76'",
    "type": "Substitution",
-   "text": "Raynier Fernandes (East Bengal FC) Substitution at 66'",
-   "short": "Raynier Fernandes Substitution",
+   "text": "Rohit Danu (East Bengal FC) Substitution at 76'",
+   "short": "Rohit Danu Substitution",
+   "team": "East Bengal FC"
+  },
+  {
+   "clock": "76'",
+   "type": "Substitution",
+   "text": "David Lalhlansanga (East Bengal FC) Substitution at 76'",
+   "short": "David Lalhlansanga Substitution",
    "team": "East Bengal FC"
   }
  ],
- "message": "Second Half 77' - score and event desk live. Video ingest runs on the replay feed.",
+ "message": "Second Half 78' - score and event desk live. Video ingest runs on the replay feed.",
  "started_utc": ""
 }
