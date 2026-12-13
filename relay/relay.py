@@ -160,6 +160,12 @@ def main() -> int:
     for d in (live_dir, work / "proof", work / "full"):
         d.mkdir(parents=True, exist_ok=True)
 
+    for stale in list(live_dir.glob("live_*.jpg")) + [work / "latest.jpg", work / "latest.stamp"]:
+        try:
+            stale.unlink()
+        except OSError:
+            pass
+
     media, title, is_live = resolve(args.url)
     log(f"resolved: {title} (live={is_live})")
 
