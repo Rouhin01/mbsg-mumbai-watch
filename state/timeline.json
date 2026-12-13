@@ -47,5 +47,12 @@
   "phase": "half-time",
   "score": "0-2",
   "events": 2
+ },
+ {
+  "utc": "2026-12-13T12:24:40Z",
+  "minute": "HT",
+  "phase": "half-time",
+  "score": "0-2",
+  "events": 2
  }
 ]
