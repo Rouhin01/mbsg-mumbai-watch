@@ -129,27 +129,41 @@ def write(path: Path, payload: dict) -> bool:
     return True
 
 
-def commit(message: str) -> None:
-    try:
-        subprocess.run(["git", "add", "-A", "state"], check=True, timeout=60)
-        if subprocess.run(["git", "diff", "--cached", "--quiet"]).returncode == 0:
-            return
-        subprocess.run(["git", "-c", "user.name=opti-desk",
-                        "-c", "user.email=opti-desk@users.noreply.github.com",
-                        "commit", "-q", "-m", message], check=True, timeout=60)
+def _api(method: str, path: str, payload: dict | None = None) -> dict:
+    token = os.environ.get("GITHUB_TOKEN", "")
+    repo = os.environ.get("GITHUB_REPOSITORY", "Rouhin01/mbsg-mumbai-watch")
+    url = f"https://api.github.com/repos/{repo}/{path}"
+    data = json.dumps(payload).encode() if payload is not None else None
+    req = urllib.request.Request(url, data=data, method=method, headers={
+        **UA, "Authorization": f"token {token}", "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json",
+    })
+    with urllib.request.urlopen(req, timeout=25) as r:
+        body = r.read()
+    return json.loads(body) if body else {}
+
+
+def publish(files: dict[str, str], message: str) -> None:
+    """Publish through the contents API so concurrent pushes never conflict."""
+    import base64
+    for name, text in files.items():
+        path = f"contents/state/{name}"
+        sha = None
+        try:
+            sha = _api("GET", f"{path}?ref=main").get("sha")
+        except Exception:
+            pass
+        body = {"message": f"{message} [{name}]", "content": base64.b64encode(text.encode()).decode(),
+                "branch": "main"}
+        if sha:
+            body["sha"] = sha
         for attempt in range(3):
-            if subprocess.run(["git", "push", "-q"], timeout=60).returncode == 0:
-                return
             try:
-                subprocess.run(["git", "-c", "core.editor=true", "pull", "--rebase", "--autostash", "-q"],
-                               check=False, timeout=60,
-                               env={**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_EDITOR": "true"})
-            except subprocess.TimeoutExpired:
-                subprocess.run(["git", "rebase", "--abort"], check=False, timeout=30)
-            time.sleep(3)
-        log("push failed after retries")
-    except subprocess.CalledProcessError as exc:
-        log(f"commit failed: {exc}")
+                _api("PUT", path, body)
+                break
+            except Exception as exc:
+                log(f"publish {name} attempt {attempt+1}: {exc}")
+                time.sleep(2)
 
 
 def main() -> int:
@@ -225,7 +239,11 @@ def main() -> int:
             changed = True
 
         if changed and time.time() - last_commit > args.commit_every:
-            commit(f"live desk {parsed['clock']} {score[0]}-{score[1]}")
+            publish({"state.json": (state / "state.json").read_text(),
+                     "match.json": (state / "match.json").read_text(),
+                     "timeline.json": (state / "timeline.json").read_text() if (state / "timeline.json").exists() else "[]"},
+                    f"live desk {parsed['clock']} {score[0]}-{score[1]}")
+            log(f"published {parsed['clock']} {score[0]}-{score[1]}")
             last_commit = time.time()
 
         if score != last_score:
@@ -234,12 +252,13 @@ def main() -> int:
 
         if phase == "full-time":
             log("full time reached")
-            commit("live desk full time")
+            publish({"state.json": (state / "state.json").read_text(),
+                     "match.json": (state / "match.json").read_text()}, "live desk full time")
             return 0
 
         time.sleep(args.interval)
 
-    commit("live desk window closed")
+    log("window closed")
     return 0
 
 
