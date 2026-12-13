@@ -1,9 +1,9 @@
 {
  "fixture": "mcfc-ebfc-20261213",
- "updated_utc": "2026-12-13T11:50:16Z",
+ "updated_utc": "2026-12-13T11:51:51Z",
  "state": "in",
  "status_text": "First Half",
- "clock": "19'",
+ "clock": "21'",
  "home": {
   "name": "Mumbai City",
   "abbr": "MCFC",
@@ -12,7 +12,7 @@
  "away": {
   "name": "East Bengal",
   "abbr": "EBFC",
-  "score": 0
+  "score": 1
  },
  "stats": {
   "home": {
@@ -20,21 +20,28 @@
    "offsides": "1",
    "wonCorners": "1",
    "saves": "1",
-   "possessionPct": "56.4",
-   "accuratePasses": "72",
-   "totalPasses": "87",
+   "possessionPct": "54.5",
+   "accuratePasses": "75",
+   "totalPasses": "92",
    "passPct": "80"
   },
   "away": {
    "foulsCommitted": "3",
    "wonCorners": "2",
-   "possessionPct": "43.6",
-   "totalShots": "2",
-   "shotsOnTarget": "1",
-   "accuratePasses": "49",
-   "totalPasses": "65",
+   "possessionPct": "45.5",
+   "totalShots": "3",
+   "shotsOnTarget": "2",
+   "accuratePasses": "57",
+   "totalPasses": "75",
    "passPct": "80"
   }
  },
- "events": []
+ "events": [
+  {
+   "clock": "19'",
+   "type": "Goal",
+   "text": "Dani Ram\u00edrez (East Bengal FC) Goal at 19'",
+   "team": "East Bengal FC"
+  }
+ ]
 }
