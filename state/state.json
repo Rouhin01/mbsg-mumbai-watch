@@ -12,7 +12,17 @@
  "fps": 0,
  "width": 0,
  "title": "Mumbai City vs East Bengal",
- "updated_utc": "2026-12-13T11:53:27Z",
+ "updated_utc": "2026-12-13T11:53:52Z",
+ "kickoff_utc": "2026-12-13T11:30:00Z",
+ "events": [
+  {
+   "clock": "19'",
+   "type": "Goal",
+   "text": "Dani Ram\u00edrez (East Bengal FC) Goal at 19'",
+   "short": "Dani Ram\u00edrez Goal",
+   "team": "East Bengal FC"
+  }
+ ],
  "message": "First Half 23' - score and event desk live. Video ingest runs on the replay feed.",
  "started_utc": ""
 }
