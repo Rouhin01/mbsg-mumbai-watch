@@ -1,9 +1,9 @@
 {
  "fixture": "mcfc-ebfc-20261213",
- "updated_utc": "2026-12-13T13:11:07Z",
+ "updated_utc": "2026-12-13T13:12:02Z",
  "state": "in",
  "status_text": "Second Half",
- "clock": "82'",
+ "clock": "83'",
  "home": {
   "name": "Mumbai City",
   "abbr": "MCFC",
@@ -16,16 +16,16 @@
  },
  "stats": {
   "home": {
-   "foulsCommitted": "11",
+   "foulsCommitted": "10",
    "yellowCards": "1",
    "offsides": "1",
    "wonCorners": "4",
    "saves": "2",
-   "possessionPct": "66.9",
+   "possessionPct": "67.2",
    "totalShots": "12",
    "shotsOnTarget": "2",
-   "accuratePasses": "376",
-   "totalPasses": "444",
+   "accuratePasses": "385",
+   "totalPasses": "454",
    "passPct": "80"
   },
   "away": {
@@ -34,11 +34,11 @@
    "offsides": "1",
    "wonCorners": "3",
    "saves": "1",
-   "possessionPct": "33.1",
+   "possessionPct": "32.8",
    "totalShots": "10",
    "shotsOnTarget": "4",
-   "accuratePasses": "169",
-   "totalPasses": "215",
+   "accuratePasses": "170",
+   "totalPasses": "217",
    "passPct": "80"
   }
  },
@@ -119,6 +119,13 @@
    "text": "Noufal Noufal (Mumbai City FC) Substitution at 75'",
    "short": "Noufal Noufal Substitution",
    "team": "Mumbai City FC"
+  },
+  {
+   "clock": "81'",
+   "type": "Substitution",
+   "text": "Danish Farooq Bhat (East Bengal FC) Substitution at 81'",
+   "short": "Danish Farooq Bhat Substitution",
+   "team": "East Bengal FC"
   }
  ]
 }
