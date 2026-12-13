@@ -1,16 +1,16 @@
 {
  "fixture": "mcfc-ebfc-20261213",
  "stream": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
- "status": "recording",
+ "status": "finished",
  "started_utc": "2026-12-13T09:53:44Z",
- "updated_utc": "2026-12-13T09:53:54Z",
- "frames": 4,
+ "updated_utc": "2026-12-13T09:55:10Z",
+ "frames": 82,
  "fps": 1.0,
  "width": 640,
- "message": "recording, 4 frames",
+ "message": "capture window complete",
  "title": "Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster)",
  "is_live": false,
- "elapsed": 5,
+ "elapsed": 81,
  "mode": "direct",
  "last_frame": "000004.jpg"
 }
