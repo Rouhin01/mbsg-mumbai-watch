@@ -218,16 +218,27 @@
       document.getElementById('stateText').textContent = 'Kickoff IST';
     }
     const row = document.getElementById('statrow');
-    const picks = ['Possession','Shots','On target'].filter(k => m.stats && m.stats.home && m.stats.home[k] != null);
-    if(live && picks.length){
+    const S = (m.stats && m.stats.home) || {};
+    const A = (m.stats && m.stats.away) || {};
+    const pc = v => v == null ? '\u2013' : (String(v).includes('%') ? v : v + '%');
+    const rows = [];
+    const add = (k, h, a) => { if(h != null) rows.push({k, h, a}); };
+    if(live){
+      add('Possession', S.possessionPct != null ? pc(S.possessionPct) : null, pc(A.possessionPct));
+      add('Shots', S.totalShots, A.totalShots);
+      add('On target', S.shotsOnTarget, A.shotsOnTarget);
+      add('Pass %', S.passPct != null ? pc(S.passPct) : null, pc(A.passPct));
+      add('Corners', S.wonCorners, A.wonCorners);
+    }
+    if(rows.length){
       row.hidden = false;
-      row.innerHTML = picks.map(k => {
-        const h = m.stats.home[k], a = m.stats.away ? m.stats.away[k] : '–';
-        return `<div class="stat"><div class="sk">${k}</div><div class="sv">${h} <span>:</span> ${a}</div></div>`;
-      }).join('');
+      row.innerHTML = rows.map(r => `<div class="stat"><div class="sk">${r.k}</div><div class="sv">${r.h} <span>:</span> ${r.a}</div></div>`).join('');
     } else {
       row.hidden = true;
     }
+
+    const deskOnly = document.getElementById('badgeText').textContent.indexOf('DATA') > -1;
+    hero.style.display = deskOnly ? 'none' : 'block';
   }
 
   async function tick(){
