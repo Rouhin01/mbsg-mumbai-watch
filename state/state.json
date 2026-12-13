@@ -1,11 +1,16 @@
 {
  "fixture": "mcfc-ebfc-20261213",
- "status": "scheduled",
- "started_utc": "",
- "updated_utc": "2026-12-13T09:58:00Z",
- "frames": 0,
+ "stream": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+ "status": "recording",
+ "started_utc": "2026-12-13T09:58:09Z",
+ "updated_utc": "2026-12-13T09:58:20Z",
+ "frames": 4,
  "fps": 1.0,
  "width": 640,
- "title": "Mumbai City vs East Bengal",
- "message": "Recorder armed. Capture starts 16:45 IST, kickoff 17:00 IST."
+ "message": "recording, 4 frames",
+ "title": "Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster)",
+ "is_live": false,
+ "elapsed": 5,
+ "mode": "direct",
+ "last_frame": "000004.jpg"
 }
