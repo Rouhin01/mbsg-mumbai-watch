@@ -3,7 +3,7 @@
  "status": "live-data",
  "mode": "live-data",
  "phase": "second half",
- "clock": "90'+5'",
+ "clock": "90'+6'",
  "score": {
   "home": 0,
   "away": 2
@@ -12,31 +12,31 @@
  "fps": 0,
  "width": 0,
  "title": "Mumbai City vs East Bengal",
- "updated_utc": "2026-12-13T13:24:48Z",
+ "updated_utc": "2026-12-13T13:25:42Z",
  "kickoff_utc": "2026-12-13T11:30:00Z",
  "events": [
-  {
-   "clock": "75'",
-   "type": "Substitution",
-   "text": "Noufal Noufal (Mumbai City FC) Substitution at 75'",
-   "short": "Noufal Noufal Substitution",
-   "team": "Mumbai City FC"
-  },
-  {
-   "clock": "81'",
-   "type": "Substitution",
-   "text": "Danish Farooq Bhat (East Bengal FC) Substitution at 81'",
-   "short": "Danish Farooq Bhat Substitution",
-   "team": "East Bengal FC"
-  },
   {
    "clock": "90'+2'",
    "type": "Yellow Card",
    "text": "Sergio Llamas (Mumbai City FC) Yellow Card at 90'+2'",
    "short": "Sergio Llamas Yellow Card",
    "team": "Mumbai City FC"
+  },
+  {
+   "clock": "90'+4'",
+   "type": "Substitution",
+   "text": "Bijay Chhetri (Mumbai City FC) Substitution at 90'+4'",
+   "short": "Bijay Chhetri Substitution",
+   "team": "Mumbai City FC"
+  },
+  {
+   "clock": "90'+4'",
+   "type": "Substitution",
+   "text": "Hadrian Benavenuto Dos Santos (Mumbai City FC) Substitution at 90'+4'",
+   "short": "Hadrian Benavenuto Dos Santos Su",
+   "team": "Mumbai City FC"
   }
  ],
- "message": "Second Half 90'+5' - score and event desk live. Video ingest runs on the replay feed.",
+ "message": "Second Half 90'+6' - score and event desk live. Video ingest runs on the replay feed.",
  "started_utc": ""
 }
