@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import time
 import urllib.request
@@ -130,16 +131,21 @@ def write(path: Path, payload: dict) -> bool:
 
 def commit(message: str) -> None:
     try:
-        subprocess.run(["git", "add", "-A", "state"], check=True)
+        subprocess.run(["git", "add", "-A", "state"], check=True, timeout=60)
         if subprocess.run(["git", "diff", "--cached", "--quiet"]).returncode == 0:
             return
         subprocess.run(["git", "-c", "user.name=opti-desk",
                         "-c", "user.email=opti-desk@users.noreply.github.com",
-                        "commit", "-q", "-m", message], check=True)
+                        "commit", "-q", "-m", message], check=True, timeout=60)
         for attempt in range(3):
-            if subprocess.run(["git", "push", "-q"]).returncode == 0:
+            if subprocess.run(["git", "push", "-q"], timeout=60).returncode == 0:
                 return
-            subprocess.run(["git", "pull", "--rebase", "-q"], check=False)
+            try:
+                subprocess.run(["git", "-c", "core.editor=true", "pull", "--rebase", "--autostash", "-q"],
+                               check=False, timeout=60,
+                               env={**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_EDITOR": "true"})
+            except subprocess.TimeoutExpired:
+                subprocess.run(["git", "rebase", "--abort"], check=False, timeout=30)
             time.sleep(3)
         log("push failed after retries")
     except subprocess.CalledProcessError as exc:
@@ -152,7 +158,7 @@ def main() -> int:
     ap.add_argument("--fixture", default="mcfc-ebfc-20261213")
     ap.add_argument("--minutes", type=int, default=180)
     ap.add_argument("--interval", type=int, default=30)
-    ap.add_argument("--commit-every", type=int, default=120)
+    ap.add_argument("--commit-every", type=int, default=240)
     ap.add_argument("--state", default="state")
     args = ap.parse_args()
 

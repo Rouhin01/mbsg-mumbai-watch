@@ -187,6 +187,14 @@
   const label = st => ({scheduled:'ARMED',starting:'ARMED',recording:'LIVE','live-data':'LIVE · DATA',finished:'COMPLETE','stream-ended':'ENDED',error:'ERROR'}[st] || (st||'—').toUpperCase());
 
   async function load(name){
+    try{
+      const r = await fetch(`${base}/${name}?t=${Date.now()}`, {cache:'no-store'});
+      if(r.ok) return await r.json();
+    }catch(e){}
+    try{
+      const r = await fetch(`./state/${name}?t=${Date.now()}`, {cache:'no-store'});
+      if(r.ok) return await r.json();
+    }catch(e){}
     if(apiRoot){
       try{
         const r = await fetch(`${apiRoot}/${name}?ref=main&t=${Date.now()}`, {cache:'no-store'});
@@ -196,12 +204,25 @@
         }
       }catch(e){}
     }
-    try{
-      const r = await fetch(`${base}/${name}?t=${Date.now()}`, {cache:'no-store'});
-      if(r.ok) return await r.json();
-    }catch(e){}
     return null;
   }
+
+  let anchor = null;
+  function setClockFromState(m){
+    if(!m || m.state !== 'in'){ anchor = null; return; }
+    const hit = String(m.clock || '').match(/(\d+)/);
+    if(!hit){ anchor = null; return; }
+    const second = String(m.status_text || '').toLowerCase().indexOf('second') > -1;
+    anchor = { sec: parseInt(hit[1], 10) * 60, at: Date.now(), cap: (second ? 96 : 46) * 60 };
+  }
+  setInterval(function(){
+    if(!anchor) return;
+    const el = document.getElementById('clock');
+    if(!el) return;
+    const t = Math.min(anchor.sec + (Date.now() - anchor.at) / 1000, anchor.cap);
+    const label = Math.floor(t / 60) + "'";
+    if(el.textContent !== label) el.textContent = label;
+  }, 1000);
 
   function renderMatch(m, st){
     if(!m) return;
@@ -211,7 +232,7 @@
     if(live){
       document.getElementById('hScore').textContent = m.home && m.home.score != null ? m.home.score : '0';
       document.getElementById('aScore').textContent = m.away && m.away.score != null ? m.away.score : '0';
-      document.getElementById('clock').textContent = m.state === 'post' ? 'FT' : (m.clock || '—');
+      document.getElementById('clock').textContent = m.state === 'post' ? 'FT' : (m.clock || '—'); setClockFromState(m);
       document.getElementById('stateText').textContent = m.state === 'post' ? 'Full time' : 'Live';
     } else {
       document.getElementById('clock').textContent = '17:00';
