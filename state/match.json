@@ -1,9 +1,9 @@
 {
  "fixture": "mcfc-ebfc-20261213",
- "updated_utc": "2026-12-13T12:35:36Z",
+ "updated_utc": "2026-12-13T12:36:30Z",
  "state": "in",
  "status_text": "Second Half",
- "clock": "46'",
+ "clock": "47'",
  "home": {
   "name": "Mumbai City",
   "abbr": "MCFC",
@@ -20,21 +20,21 @@
    "offsides": "1",
    "wonCorners": "1",
    "saves": "1",
-   "possessionPct": "59.8",
+   "possessionPct": "60.7",
    "totalShots": "4",
-   "accuratePasses": "235",
-   "totalPasses": "277",
+   "accuratePasses": "244",
+   "totalPasses": "289",
    "passPct": "80"
   },
   "away": {
    "foulsCommitted": "6",
    "offsides": "1",
    "wonCorners": "2",
-   "possessionPct": "40.2",
+   "possessionPct": "39.3",
    "totalShots": "7",
    "shotsOnTarget": "3",
    "accuratePasses": "147",
-   "totalPasses": "183",
+   "totalPasses": "184",
    "passPct": "80"
   }
  },
@@ -52,6 +52,20 @@
    "text": "\u0141ukasz Piotr Zwoli\u0144ski (East Bengal FC) Goal at 24'",
    "short": "\u0141ukasz Piotr Zwoli\u0144ski Goal",
    "team": "East Bengal FC"
+  },
+  {
+   "clock": "45'",
+   "type": "Substitution",
+   "text": "Luka Majcen (Mumbai City FC) Substitution at 45'",
+   "short": "Luka Majcen Substitution",
+   "team": "Mumbai City FC"
+  },
+  {
+   "clock": "45'",
+   "type": "Substitution",
+   "text": "Sahil Panwar (Mumbai City FC) Substitution at 45'",
+   "short": "Sahil Panwar Substitution",
+   "team": "Mumbai City FC"
   }
  ]
 }
