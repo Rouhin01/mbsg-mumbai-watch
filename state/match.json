@@ -1,9 +1,9 @@
 {
  "fixture": "mcfc-ebfc-20261213",
- "updated_utc": "2026-12-13T13:07:30Z",
+ "updated_utc": "2026-12-13T13:08:24Z",
  "state": "in",
  "status_text": "Second Half",
- "clock": "78'",
+ "clock": "79'",
  "home": {
   "name": "Mumbai City",
   "abbr": "MCFC",
@@ -19,13 +19,13 @@
    "foulsCommitted": "11",
    "yellowCards": "1",
    "offsides": "1",
-   "wonCorners": "2",
+   "wonCorners": "3",
    "saves": "2",
-   "possessionPct": "66.8",
+   "possessionPct": "66.9",
    "totalShots": "10",
    "shotsOnTarget": "2",
-   "accuratePasses": "368",
-   "totalPasses": "434",
+   "accuratePasses": "376",
+   "totalPasses": "444",
    "passPct": "80"
   },
   "away": {
@@ -34,11 +34,11 @@
    "offsides": "1",
    "wonCorners": "3",
    "saves": "1",
-   "possessionPct": "33.2",
+   "possessionPct": "33.1",
    "totalShots": "10",
    "shotsOnTarget": "4",
-   "accuratePasses": "166",
-   "totalPasses": "211",
+   "accuratePasses": "169",
+   "totalPasses": "215",
    "passPct": "80"
   }
  },
@@ -100,25 +100,25 @@
    "team": "East Bengal FC"
   },
   {
-   "clock": "76'",
+   "clock": "75'",
    "type": "Substitution",
-   "text": "Noufal Noufal (Mumbai City FC) Substitution at 76'",
-   "short": "Noufal Noufal Substitution",
-   "team": "Mumbai City FC"
-  },
-  {
-   "clock": "76'",
-   "type": "Substitution",
-   "text": "Rohit Danu (East Bengal FC) Substitution at 76'",
+   "text": "Rohit Danu (East Bengal FC) Substitution at 75'",
    "short": "Rohit Danu Substitution",
    "team": "East Bengal FC"
   },
   {
-   "clock": "76'",
+   "clock": "75'",
    "type": "Substitution",
-   "text": "David Lalhlansanga (East Bengal FC) Substitution at 76'",
+   "text": "David Lalhlansanga (East Bengal FC) Substitution at 75'",
    "short": "David Lalhlansanga Substitution",
    "team": "East Bengal FC"
+  },
+  {
+   "clock": "75'",
+   "type": "Substitution",
+   "text": "Noufal Noufal (Mumbai City FC) Substitution at 75'",
+   "short": "Noufal Noufal Substitution",
+   "team": "Mumbai City FC"
   }
  ]
 }
