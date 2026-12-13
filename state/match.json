@@ -1,9 +1,9 @@
 {
  "fixture": "mcfc-ebfc-20261213",
- "updated_utc": "2026-12-13T12:56:34Z",
+ "updated_utc": "2026-12-13T12:57:28Z",
  "state": "in",
  "status_text": "Second Half",
- "clock": "67'",
+ "clock": "68'",
  "home": {
   "name": "Mumbai City",
   "abbr": "MCFC",
@@ -16,17 +16,17 @@
  },
  "stats": {
   "home": {
-   "foulsCommitted": "10",
+   "foulsCommitted": "11",
    "yellowCards": "1",
    "offsides": "1",
    "wonCorners": "2",
    "saves": "1",
-   "possessionPct": "63.7",
+   "possessionPct": "64.5",
    "totalShots": "9",
    "shotsOnTarget": "2",
-   "accuratePasses": "306",
-   "totalPasses": "362",
-   "passPct": "80"
+   "accuratePasses": "319",
+   "totalPasses": "375",
+   "passPct": "90"
   },
   "away": {
    "foulsCommitted": "11",
@@ -34,7 +34,7 @@
    "offsides": "1",
    "wonCorners": "3",
    "saves": "1",
-   "possessionPct": "36.3",
+   "possessionPct": "35.5",
    "totalShots": "8",
    "shotsOnTarget": "3",
    "accuratePasses": "161",
@@ -98,6 +98,13 @@
    "text": "Farukh Choudhary (Mumbai City FC) Yellow Card at 62'",
    "short": "Farukh Choudhary Yellow Card",
    "team": "Mumbai City FC"
+  },
+  {
+   "clock": "67'",
+   "type": "Substitution",
+   "text": "Raynier Fernandes (East Bengal FC) Substitution at 67'",
+   "short": "Raynier Fernandes Substitution",
+   "team": "East Bengal FC"
   }
  ]
 }
