@@ -3,7 +3,7 @@
  "status": "live-data",
  "mode": "live-data",
  "phase": "second half",
- "clock": "46'",
+ "clock": "47'",
  "score": {
   "home": 0,
   "away": 2
@@ -12,24 +12,31 @@
  "fps": 0,
  "width": 0,
  "title": "Mumbai City vs East Bengal",
- "updated_utc": "2026-12-13T12:35:36Z",
+ "updated_utc": "2026-12-13T12:36:30Z",
  "kickoff_utc": "2026-12-13T11:30:00Z",
  "events": [
-  {
-   "clock": "19'",
-   "type": "Goal",
-   "text": "Dani Ram\u00edrez (East Bengal FC) Goal at 19'",
-   "short": "Dani Ram\u00edrez Goal",
-   "team": "East Bengal FC"
-  },
   {
    "clock": "24'",
    "type": "Goal",
    "text": "\u0141ukasz Piotr Zwoli\u0144ski (East Bengal FC) Goal at 24'",
    "short": "\u0141ukasz Piotr Zwoli\u0144ski Goal",
    "team": "East Bengal FC"
+  },
+  {
+   "clock": "45'",
+   "type": "Substitution",
+   "text": "Luka Majcen (Mumbai City FC) Substitution at 45'",
+   "short": "Luka Majcen Substitution",
+   "team": "Mumbai City FC"
+  },
+  {
+   "clock": "45'",
+   "type": "Substitution",
+   "text": "Sahil Panwar (Mumbai City FC) Substitution at 45'",
+   "short": "Sahil Panwar Substitution",
+   "team": "Mumbai City FC"
   }
  ],
- "message": "Second Half 46' - score and event desk live. Video ingest runs on the replay feed.",
+ "message": "Second Half 47' - score and event desk live. Video ingest runs on the replay feed.",
  "started_utc": ""
 }
