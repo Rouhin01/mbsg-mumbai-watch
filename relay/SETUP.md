@@ -20,7 +20,7 @@ termux-wake-lock
 
 ## Every match
 ```
-python relay.py --url "https://www.youtube.com/watch?v=BFg89hcudy4" --token ghp_yourtoken --every 60 --light
+python relay.py --url "https://www.youtube.com/watch?v=YOUR_ISL_STREAM" --token ghp_yourtoken --every 60 --light
 ```
 `--light` drops the 25 fps tier so the phone keeps up. Leave the window open.
 

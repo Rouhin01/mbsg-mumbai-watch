@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 URL = "https://site.api.espn.com/apis/site/v2/sports/soccer/ind.1/summary?event={event}"
+SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/soccer/ind.1/scoreboard?dates={date}"
 UA = "Mozilla/5.0 (compatible; OptiAnalyse/1.0)"
 
 KEEP = {
@@ -34,6 +35,21 @@ def fetch(event: str) -> dict:
     req = urllib.request.Request(URL.format(event=event), headers={"User-Agent": UA, "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=20) as r:
         return json.loads(r.read().decode("utf-8"))
+
+
+def resolve_event(date: str) -> str:
+    """Find the FC Goa match id on the given ESPN date (YYYYMMDD)."""
+    req = urllib.request.Request(SCOREBOARD.format(date=date),
+                                 headers={"User-Agent": UA, "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        data = json.loads(r.read().decode("utf-8"))
+    for ev in data.get("events") or []:
+        for comp in ev.get("competitions") or []:
+            for c in comp.get("competitors") or []:
+                name = ((c.get("team") or {}).get("displayName") or "").lower()
+                if name in ("fc goa", "goa") or name.startswith("fc goa"):
+                    return str(ev.get("id"))
+    raise SystemExit(f"no FC Goa match found on ESPN for {date} - pass --event manually")
 
 
 def num(v):
@@ -93,11 +109,15 @@ def parse(payload: dict) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--event", required=True)
+    ap.add_argument("--event", default="auto", help="ESPN event id, or 'auto' to find the FC Goa match on --date")
+    ap.add_argument("--date", default="20261222", help="ESPN date filter YYYYMMDD used when --event is auto")
+    ap.add_argument("--fixture", default="fcgoa-mbg-20261222")
     ap.add_argument("--state-dir", default="state")
     ap.add_argument("--interval", type=int, default=30)
     ap.add_argument("--duration", type=int, default=8400)
     args = ap.parse_args()
+    if str(args.event).strip().lower() in ("", "auto"):
+        args.event = resolve_event(args.date)
 
     out = Path(args.state_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -108,7 +128,7 @@ def main() -> int:
     while time.time() - started < args.duration:
         try:
             data = parse(fetch(args.event))
-            data["fixture"] = "mcfc-ebfc-20261213"
+            data["fixture"] = args.fixture
             tmp = target.with_suffix(".tmp")
             tmp.write_text(json.dumps(data, indent=1))
             tmp.replace(target)

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Opti Analyse — Mumbai City vs East Bengal</title>
+<title>Opti Analyse — FC Goa vs Mohun Bagan</title>
 <link rel="icon" href="assets/favicon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070a">
@@ -127,15 +127,15 @@
   </div>
 
   <div class="fixturebar">
-    <div class="fixture">MUMBAI CITY <span class="vs">VS</span> EAST BENGAL</div>
-    <div class="fixture-meta" id="fixtureMeta">13 Dec 2026 &middot; 17:00 IST &middot; live data desk</div>
+    <div class="fixture">FC GOA <span class="vs">VS</span> MOHUN BAGAN</div>
+    <div class="fixture-meta" id="fixtureMeta">22 Dec 2026 &middot; 19:30 IST &middot; live data desk</div>
   </div>
 
 
   <div class="scorebar" id="scorebar">
-    <div class="sbt"><span id="hAbbr">MCFC</span><span class="sc" id="hScore">–</span></div>
-    <div class="sbm"><div class="clk" id="clock">17:00</div><div class="st" id="stateText">Kickoff IST</div></div>
-    <div class="sbt"><span class="sc" id="aScore">–</span><span id="aAbbr">EBFC</span></div>
+    <div class="sbt"><span id="hAbbr">FCG</span><span class="sc" id="hScore">–</span></div>
+    <div class="sbm"><div class="clk" id="clock">19:30</div><div class="st" id="stateText">Kickoff IST</div></div>
+    <div class="sbt"><span class="sc" id="aScore">–</span><span id="aAbbr">MBG</span></div>
   </div>
   <div class="statrow" id="statrow" hidden></div>
 
@@ -156,11 +156,15 @@
     <div class="cell"><div class="k">Sync</div><div class="v" id="age">—</div></div>
   </div>
 
-  <p class="note" id="note">Waiting for the capture runner. The recorder starts automatically at 16:45 IST.</p>
+  <p class="note" id="note">Desk arms at 19:15 IST · FC Goa vs Mohun Bagan Super Giant · Fatorda, 22 Dec 2026.</p>
 
   <footer>
     <div class="tag">Data today. <b>Better football tomorrow.</b></div>
-    <p style="margin:10px 0 0"><a href="./review-20261213.html" style="color:#25e06e;font-size:11px;letter-spacing:2px;text-decoration:none;text-transform:uppercase">Match report · 13 Dec →</a></p>
+    <p style="margin:10px 0 0">
+      <a href="./fcgoa-report.html" style="color:#25e06e;font-size:11px;letter-spacing:2px;text-decoration:none;text-transform:uppercase">FC Goa analysis · Nov 15 → Dec 13 →</a>
+      <span style="opacity:.4;padding:0 8px">·</span>
+      <a href="./review-20261213.html" style="color:#8296a8;font-size:11px;letter-spacing:2px;text-decoration:none;text-transform:uppercase">MCFC 0-2 EBFC archive →</a>
+    </p>
     <div class="powered">Powered by <b>OptiTech</b> <span class="in">INDIA</span></div>
   </footer>
 </div>
@@ -210,7 +214,7 @@
   }
 
   let anchor = null;
-  const KICKOFF = Date.parse('2026-12-13T11:30:00Z');
+  const KICKOFF = Date.parse('2026-12-22T14:00:00Z');
   function setClockFromState(m){
     if(!m || m.state !== 'in'){ anchor = null; return; }
     const hit = String(m.clock || '').match(/(\d+)/);
@@ -233,15 +237,15 @@
   function renderMatch(m, st){
     if(!m) return;
     const live = m.state === 'in' || m.state === 'post';
-    document.getElementById('hAbbr').textContent = (m.home && m.home.abbr) || 'MCFC';
-    document.getElementById('aAbbr').textContent = (m.away && m.away.abbr) || 'EBFC';
+    document.getElementById('hAbbr').textContent = (m.home && m.home.abbr) || 'FCG';
+    document.getElementById('aAbbr').textContent = (m.away && m.away.abbr) || 'MBG';
     if(live){
       document.getElementById('hScore').textContent = m.home && m.home.score != null ? m.home.score : '0';
       document.getElementById('aScore').textContent = m.away && m.away.score != null ? m.away.score : '0';
       document.getElementById('clock').textContent = m.state === 'post' ? 'FT' : (m.clock || '—'); setClockFromState(m);
       document.getElementById('stateText').textContent = m.state === 'post' ? 'Full time' : 'Live';
     } else {
-      document.getElementById('clock').textContent = '17:00';
+      document.getElementById('clock').textContent = '19:30';
       document.getElementById('stateText').textContent = 'Kickoff IST';
     }
     const row = document.getElementById('statrow');
@@ -357,8 +361,8 @@
       document.getElementById('cellFrames').style.display = desk ? 'none' : 'block';
       document.getElementById('cellCaptured').style.display = desk ? 'none' : 'block';
       document.getElementById('fixtureMeta').innerHTML = desk
-        ? '13 Dec 2026 &middot; 17:00 IST &middot; live data desk'
-        : '13 Dec 2026 &middot; 17:00 IST &middot; 1 fps capture';
+        ? '22 Dec 2026 &middot; 19:30 IST &middot; live data desk'
+        : '22 Dec 2026 &middot; 19:30 IST &middot; 1 fps capture';
       const m = await load('match.json');
       renderMatch(m, st);
     }catch(e){

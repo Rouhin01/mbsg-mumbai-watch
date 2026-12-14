@@ -1,42 +1,20 @@
 {
- "fixture": "mcfc-ebfc-20261213",
- "status": "live-data",
- "mode": "live-data",
- "phase": "full-time",
+ "fixture": "fcgoa-mbg-20261222",
+ "status": "scheduled",
+ "mode": "scheduled",
+ "phase": "pre-match",
  "clock": "",
  "score": {
   "home": 0,
-  "away": 2
+  "away": 0
  },
  "frames": 0,
  "fps": 0,
  "width": 0,
- "title": "Mumbai City vs East Bengal",
- "updated_utc": "2026-12-13T13:27:31Z",
- "kickoff_utc": "2026-12-13T11:30:00Z",
- "events": [
-  {
-   "clock": "90'+2'",
-   "type": "Yellow Card",
-   "text": "Sergio Llamas (Mumbai City FC) Yellow Card at 90'+2'",
-   "short": "Sergio Llamas Yellow Card",
-   "team": "Mumbai City FC"
-  },
-  {
-   "clock": "90'+4'",
-   "type": "Substitution",
-   "text": "Bijay Chhetri (Mumbai City FC) Substitution at 90'+4'",
-   "short": "Bijay Chhetri Substitution",
-   "team": "Mumbai City FC"
-  },
-  {
-   "clock": "90'+4'",
-   "type": "Substitution",
-   "text": "Hadrian Benavenuto Dos Santos (Mumbai City FC) Substitution at 90'+4'",
-   "short": "Hadrian Benavenuto Dos Santos Su",
-   "team": "Mumbai City FC"
-  }
- ],
- "message": "Full-Time  - score and event desk live. Video ingest runs on the replay feed.",
+ "title": "FC Goa vs Mohun Bagan Super Giant",
+ "updated_utc": "2026-12-14T12:00:00Z",
+ "kickoff_utc": "2026-12-22T14:00:00Z",
+ "events": [],
+ "message": "Standby - FC Goa vs Mohun Bagan, 22 Dec 2026 19:30 IST at Fatorda. Desk arms at 19:15 IST.",
  "started_utc": ""
 }

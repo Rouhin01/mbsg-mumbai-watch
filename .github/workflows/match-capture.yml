@@ -4,22 +4,25 @@ on:
   workflow_dispatch:
     inputs:
       stream:
-        description: Primary YouTube stream
+        description: Primary YouTube stream URL for the FC Goa match (fill on match day)
         required: false
-        default: https://www.youtube.com/watch?v=BFg89hcudy4
+        default: ""
       fallback:
-        description: Fallback stream
+        description: Fallback stream URL
         required: false
-        default: https://www.youtube.com/watch?v=WyZORO7BwC8
+        default: ""
       duration:
         description: Seconds to record
         required: false
         default: "8400"
-  schedule:
-    - cron: "15 11 13 12 *"
-    - cron: "25 11 13 12 *"
-    - cron: "40 11 13 12 *"
-    - cron: "55 11 13 12 *"
+      event:
+        description: ESPN event ID (blank = auto-resolve FC Goa match for date)
+        required: false
+        default: ""
+      date:
+        description: ESPN date filter YYYYMMDD used when event is blank
+        required: false
+        default: "20261222"
 
 permissions:
   contents: write
@@ -53,9 +56,14 @@ jobs:
         env:
           PUSH_STATE: "1"
         run: |
-          python deploy/collector.py --event 401925390 --duration "${{ inputs.duration || '8400' }}" &
+          python deploy/collector.py \
+            --event "${{ inputs.event || 'auto' }}" \
+            --date "${{ inputs.date || '20261222' }}" \
+            --fixture "fcgoa-mbg-20261222" \
+            --duration "${{ inputs.duration || '8400' }}" &
           python deploy/capture.py \
-            --stream "${{ inputs.stream || 'https://www.youtube.com/watch?v=BFg89hcudy4' }}" \
-            --fallback "${{ inputs.fallback || 'https://www.youtube.com/watch?v=WyZORO7BwC8' }}" \
+            --stream "${{ inputs.stream }}" \
+            --fallback "${{ inputs.fallback }}" \
+            --fixture "fcgoa-mbg-20261222" \
             --duration "${{ inputs.duration || '8400' }}" \
-            --until 2026-12-13T14:10:00Z
+            --until 2026-12-22T16:40:00Z

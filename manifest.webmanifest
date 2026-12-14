@@ -1,7 +1,7 @@
 {
   "name": "Opti Analyse — Match Desk",
   "short_name": "Opti Analyse",
-  "description": "Live football capture and analysis desk. Data today. Better football tomorrow.",
+  "description": "FC Goa live match capture and analysis desk. Data today. Better football tomorrow.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

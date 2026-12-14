@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opti Analyse — FC Goa window report · 15 Nov to 13 Dec 2026</title>
+<style>
+  :root{--ink:#05070a;--panel:#0c1016;--panel2:#10161e;--line:#1c242e;--silver:#c9d3dd;--dim:#7b8794;--green:#25e06e;--amber:#f5b544;--red:#ff5d5d}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ink);color:#eef3f8;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:920px;margin:0 auto;padding:28px 22px 60px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:18px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .mark{width:46px;height:46px;border-radius:9px;background:linear-gradient(145deg,#1a2430,#0a0f14);display:grid;place-items:center;border:1px solid #24303c;font-weight:900;color:var(--green);font-size:20px}
+  .name{font-size:19px;letter-spacing:3px;font-weight:900}
+  .name .g{color:var(--green)}
+  .kick{font-size:9px;letter-spacing:3.4px;color:var(--dim);text-transform:uppercase;margin-top:3px}
+  .doc{text-align:right;font-size:10px;letter-spacing:2px;color:var(--dim);text-transform:uppercase}
+  .doc b{color:var(--silver);display:block;font-size:12px;letter-spacing:1.6px}
+  .hero{margin-top:26px;background:linear-gradient(160deg,#0d141c,#080b10);border:1px solid var(--line);border-radius:18px;padding:22px}
+  .comp{font-size:10px;letter-spacing:2.6px;color:var(--green);text-transform:uppercase}
+  .card{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:12px}
+  .team{font-size:20px;font-weight:900;letter-spacing:.6px}
+  .team.r{text-align:right}
+  .score{font-size:40px;font-weight:900;letter-spacing:2px;color:#fff}
+  .score small{font-size:14px;color:var(--dim);letter-spacing:2px;display:block;text-align:center;font-weight:600}
+  .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:12px;color:var(--dim)}
+  .meta b{color:var(--silver);font-weight:600}
+  h2{font-size:11px;letter-spacing:3.2px;text-transform:uppercase;color:var(--green);margin:38px 0 12px;font-weight:800}
+  h2 span{color:var(--dim);letter-spacing:1.6px;font-weight:600}
+  p{margin:0 0 12px;color:#dbe4ec}
+  .lede{font-size:17px;line-height:1.6;color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .kpi .k{font-size:9px;letter-spacing:2px;color:var(--dim);text-transform:uppercase}
+  .kpi .v{font-size:22px;font-weight:900;margin-top:6px}
+  .kpi .v span{color:var(--dim);font-size:15px;font-weight:700}
+  .kpi .s{font-size:10px;color:var(--dim);margin-top:4px}
+  table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+  th:first-child,td:first-child{text-align:left;color:var(--dim);font-weight:600}
+  th:nth-child(2),td:nth-child(2),th:nth-child(3),td:nth-child(3){text-align:left}
+  thead th{font-size:9px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;border-bottom:1px solid #263140}
+  tbody tr:nth-child(even){background:#090d12}
+  td .sc{font-weight:900;color:#fff;white-space:nowrap}
+  .res{display:inline-block;font-size:9px;font-weight:900;letter-spacing:1.4px;padding:3px 7px;border-radius:5px}
+  .w{background:rgba(37,224,110,.14);color:var(--green);border:1px solid rgba(37,224,110,.35)}
+  .d{background:rgba(245,181,68,.12);color:var(--amber);border:1px solid rgba(245,181,68,.35)}
+  .l{background:rgba(255,93,93,.10);color:#ff8b8b;border:1px solid rgba(255,93,93,.30)}
+  .tl{list-style:none;padding:0;margin:8px 0 0}
+  .tl li{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid #12181f;font-size:13.5px;align-items:baseline}
+  .tl .m{color:var(--green);font-weight:800;font-variant-numeric:tabular-nums;font-size:12.5px}
+  .tl .t{color:#c9d3dd}
+  .tl .t b{color:#fff}
+  .tl .t .con{color:#ff8b8b;font-weight:700}
+  .tl .t .for{color:var(--green);font-weight:700}
+  .point{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+  .point.risk{border-left-color:var(--red)}
+  .point.watch{border-left-color:var(--amber)}
+  .point h3{margin:0 0 6px;font-size:14.5px;letter-spacing:.2px}
+  .point p{margin:0;font-size:13.5px;color:#c9d3dd}
+  .point .ev{display:block;margin-top:7px;font-size:12.5px;color:var(--dim)}
+  .point .ev b{color:var(--silver)}
+  .tag{display:inline-block;font-size:8.5px;letter-spacing:1.6px;padding:2px 6px;border-radius:4px;margin-left:8px;vertical-align:2px;font-weight:800}
+  .a{background:rgba(37,224,110,.14);color:var(--green);border:1px solid rgba(37,224,110,.35)}
+  .b{background:rgba(245,181,68,.12);color:var(--amber);border:1px solid rgba(245,181,68,.35)}
+  .c{background:rgba(255,93,93,.10);color:#ff8b8b;border:1px solid rgba(255,93,93,.30)}
+  .warn{background:#140f08;border:1px solid #3a2a10;border-radius:10px;padding:14px 16px;font-size:12.5px;color:#d9c49a}
+  .src{font-size:11.5px;color:var(--dim);line-height:1.7}
+  .src a{color:#9fc7b4;text-decoration:none;border-bottom:1px dotted #3d5a4c}
+  .src li{margin-bottom:4px}
+  footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;text-align:center}
+  .tagline{font-size:10px;letter-spacing:3px;color:var(--silver);text-transform:uppercase}
+  .tagline b{color:var(--green)}
+  .pow{margin-top:8px;font-size:8.5px;letter-spacing:2.4px;color:#4d5a68;text-transform:uppercase}
+  @media (max-width:640px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .card{grid-template-columns:1fr;text-align:center}
+    .team.r{text-align:center}
+    th,td{padding:8px 6px;font-size:12px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="brand">
+      <div class="mark">OA</div>
+      <div>
+        <div class="name">OPTI <span class="g">ANALYSE</span></div>
+        <div class="kick">Football Analysis Software</div>
+      </div>
+    </div>
+    <div class="doc">Report<b>FC Goa · window 15 Nov → 13 Dec 2026</b></div>
+  </div>
+
+  <div class="hero">
+    <div class="comp">ISL 2026/27 · five matches after 15 November · Ángel Viadero era</div>
+    <div class="card">
+      <div class="team">FC GOA</div>
+      <div class="score">3–1–1<small>W · D · L in window</small></div>
+      <div class="team r">12:8<small style="font-size:12px">GOALS FOR : AGAINST</small></div>
+    </div>
+    <div class="meta">
+      <span><b>10 pts</b> from 15 available</span>
+      <span><b>5th</b> · 15 pts from 9 matches</span>
+      <span>Coach <b>Ángel Viadero</b> (from 16 Nov)</span>
+      <span>Next: <b>FC Goa vs Mohun Bagan · 22 Dec, 19:30 IST · Fatorda</b></span>
+    </div>
+  </div>
+
+  <p class="lede" style="margin-top:22px">
+    FC Goa's season pivoted on 13 November, when Gouramangi Singh left after 112 days with two wins
+    from eight games and an AFC Challenge League group-stage exit. Ángel Viadero — the 57-year-old
+    Santander-born Spaniard, ex-Eibar and Racing Santander, previously an assistant at NorthEast United —
+    took over on 16 November. In the five league matches since, the Gaurs have taken 10 points from 15,
+    climbed from 7th to 5th, and become one of the league's most entertaining — and most leaky — sides:
+    <b>20 goals scored and conceded in five games</b>, no clean sheet away from the home fixture against
+    Mumbai City. This report covers every match after 15 November and the weaknesses that remain.
+  </p>
+
+  <div class="grid">
+    <div class="kpi"><div class="k">Matches</div><div class="v">5</div><div class="s">21 Nov → 13 Dec</div></div>
+    <div class="kpi"><div class="k">Record</div><div class="v">3–1–1</div><div class="s">W · D · L</div></div>
+    <div class="kpi"><div class="k">Points</div><div class="v">10<span>/15</span></div><div class="s">vs 5 from 4 before</div></div>
+    <div class="kpi"><div class="k">Goals for</div><div class="v">12</div><div class="s">Chiki 5 · Nemil 4</div></div>
+    <div class="kpi"><div class="k">Goals against</div><div class="v">8</div><div class="s">only 1 clean sheet</div></div>
+    <div class="kpi"><div class="k">Table</div><div class="v">5th</div><div class="s">15 pts · 9 played</div></div>
+  </div>
+
+  <h2>Match by match <span>every game after 15 Nov 2026</span></h2>
+  <table>
+    <thead>
+      <tr><th>Date</th><th>Fixture</th><th>Venue</th><th>Score</th><th>Goa scorers</th><th>Result</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>21 Nov</td>
+        <td>NorthEast United vs FC Goa</td>
+        <td>Guwahati (A)</td>
+        <td><span class="sc">0–1</span></td>
+        <td>Nemil 1'</td>
+        <td><span class="res w">WIN</span></td>
+      </tr>
+      <tr>
+        <td>29 Nov</td>
+        <td>FC Goa vs Kerala Blasters</td>
+        <td>Fatorda (H)</td>
+        <td><span class="sc">2–3</span></td>
+        <td>Nemil 67', Chiki 90+4'</td>
+        <td><span class="res l">LOSS</span></td>
+      </tr>
+      <tr>
+        <td>5 Dec</td>
+        <td>FC Goa vs Mumbai City</td>
+        <td>Fatorda (H)</td>
+        <td><span class="sc">2–0</span></td>
+        <td>Chiki 77', Nemil 90+3'</td>
+        <td><span class="res w">WIN</span></td>
+      </tr>
+      <tr>
+        <td>9 Dec</td>
+        <td>Odisha FC vs FC Goa</td>
+        <td>Bhubaneswar (A)</td>
+        <td><span class="sc">3–5</span></td>
+        <td>Chiki 14', 25', 42'; Nemil 68'; Ortíz 73'</td>
+        <td><span class="res w">WIN</span></td>
+      </tr>
+      <tr>
+        <td>13 Dec</td>
+        <td>Churchill Brothers vs FC Goa</td>
+        <td>Fatorda (derby)</td>
+        <td><span class="sc">2–2</span></td>
+        <td>Jhingan 35', Kharbudon 83'</td>
+        <td><span class="res d">DRAW</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Where the goals went <span>all 20 in the window, in order</span></h2>
+  <ul class="tl">
+    <li><span class="m">21 Nov · 1'</span><span class="t"><span class="for">GOAL (Goa)</span> · <b>Nemil</b> punishes Pramveer's loose touch — fastest goal of the ISL season. Goa then spend 89 minutes defending: NorthEast 15 shots (3 on target) to Goa's 5, Bob Jackson Raj makes 5 saves.</span></li>
+    <li><span class="m">29 Nov · 37'</span><span class="t"><span class="con">CONCEDED</span> · corner from the right deflects off Goa's defenders, Lallawmawma's strike takes a deflection off Nemil to wrong-foot Bob.</span></li>
+    <li><span class="m">29 Nov · 46'</span><span class="t"><span class="con">CONCEDED</span> · first attack of the second half: Luna slips Kosović in, 2–0. Goa had 56% first-half possession but only 5 touches in the Blasters' box.</span></li>
+    <li><span class="m">29 Nov · 67'</span><span class="t"><span class="for">GOAL (Goa)</span> · <b>Nemil</b> finishes from close range, Isak assist. <b>80'</b> Ranawade makes it 3–1. <b>90+4'</b> <b>Chiki</b> heads in an Isak cross — too little, too late.</span></li>
+    <li><span class="m">5 Dec · 77'</span><span class="t"><span class="for">GOAL (Goa)</span> · <b>Chiki</b> gets the faintest touch to Tomba Singh's deflected shot — the breakthrough after a first half with no Goa shot on target. <b>90+3'</b> <b>Nemil</b> buries the rebound on the counter for 2–0.</span></li>
+    <li><span class="m">9 Dec · 7'</span><span class="t"><span class="con">CONCEDED</span> · Aburjania curls home from a give-and-go — Goa's slow starts strike again.</span></li>
+    <li><span class="m">9 Dec · 14'–42'</span><span class="t"><span class="for">GOALS (Goa)</span> · <b>Chiki</b> hat-trick: header from Isak's cross, first-time volley, then a run behind Odisha's high line — 3–1 at the break and the league's top scorer.</span></li>
+    <li><span class="m">9 Dec · 64'</span><span class="t"><span class="con">CONCEDED</span> · Rahul KP steps inside and finishes — 3–2. <b>68'</b> <b>Nemil</b> dinks the keeper (4th game running). <b>73'</b> sub <b>Ortíz</b> makes it 5–2. <b>85'</b> Rahim Ali 5–3.</span></li>
+    <li><span class="m">9 Dec · pens</span><span class="t"><span class="con">DISCIPLINE</span> · two penalties conceded (Tomba Singh on Eid; Jhingan &amp; Vallejo on Aburjania) — Odisha miss both, Bob saves Everton's off the post. Both could have cost the game.</span></li>
+    <li><span class="m">13 Dec · 16'</span><span class="t"><span class="con">CONCEDED</span> · Mandić's backwards flick finds Gutiérrez, whose fierce shot slips through Bob's hands. <b>35'</b> <b>Jhingan</b> answers from a Nemil corner. <b>41'</b> <b>CONCEDED</b> — throw-in, knockdown, Mandić turns and curls it in: 2–1.</span></li>
+    <li><span class="m">13 Dec · 83'</span><span class="t"><span class="for">GOAL (Goa)</span> · sub <b>Kharbudon</b> rises at the back post to nod home Feuillassier's corner. Kadir then saves late chances from Chiki and Zalaya — honours even in the Goa derby.</span></li>
+  </ul>
+
+  <h2>Weaknesses <span>the seven things opponents will target</span></h2>
+
+  <div class="point risk">
+    <h3>1. Slow starts — conceding first is the norm <span class="tag c">CRITICAL</span></h3>
+    <p>Goa fell behind inside the first 37 minutes in three of the five matches, and in two of them
+    inside the opening 16. Against Kerala they were beaten in the 37th and again in the 46th — the
+    very first attack after the restart. Only against NorthEast and Mumbai did they come out of the
+    opening spell level.</p>
+    <span class="ev"><b>Evidence:</b> 7' vs Odisha · 16' &amp; 41' vs Churchill · 37' &amp; 46' vs Kerala Blasters — 4 of the 8 goals conceded arrived before half-time.</span>
+  </div>
+
+  <div class="point risk">
+    <h3>2. Set pieces and second-phase defending <span class="tag c">CRITICAL</span></h3>
+    <p>The pattern of goals against is consistent: a dead ball or a restart, a deflection or a
+    knockdown, and a runner arriving free. The corner that deflects in off Nemil against Kerala, the
+    throw-in that Mandić curls in for Churchill, the long flick that releases Gutiérrez — Goa's box
+    marking and second-ball reactions are the weakest part of the defending.</p>
+    <span class="ev"><b>Evidence:</b> 3 of 8 goals conceded came directly from restarts or second phases; both penalties conceded were also fouls inside the box.</span>
+  </div>
+
+  <div class="point risk">
+    <h3>3. Over-reliance on Sandesh Jhingan's last-ditch defending <span class="tag c">HIGH</span></h3>
+    <p>Balls in behind keep cutting the defensive line. Jhingan is bailing the side out — his
+    goal-line clearance on Majcen against Mumbai, his recovery tackles against Odisha — but that is
+    damage limitation, not control. One mistimed recovery and it's a one-on-one; keeper Bob Jackson
+    Raj has already had to sweep up behind a high line several times.</p>
+    <span class="ev"><b>Evidence:</b> Majcen clear (5 Dec), Aburjania/Rahul KP in behind (9 Dec), Luna's through ball (46' vs Kerala), Gonzalez intercepting Bob's pass (23' vs NorthEast).</span>
+  </div>
+
+  <div class="point watch">
+    <h3>4. Possession without penetration <span class="tag b">MEDIUM</span></h3>
+    <p>When opponents sit deep, Goa control the ball but struggle to create. The Kerala match is the
+    textbook case: 56% possession and a 9–8 shot edge at half-time, yet only five touches in the
+    opposition box. Against Mumbai there was no shot on target until the 45th minute. Against
+    NorthEast they managed five shots all night. Territory is not being converted into big chances.</p>
+    <span class="ev"><b>Evidence:</b> 5 box touches (H vs Kerala) · 0 shots on target to 45' (H vs Mumbai) · 5 shots total (A vs NorthEast).</span>
+  </div>
+
+  <div class="point watch">
+    <h3>5. Chiki and Nemil — 75% of the goals <span class="tag b">MEDIUM</span></h3>
+    <p>Nine of the twelve window goals came from Christian Borrego "Chiki" (5) and Muhammed Nemil
+    (4). Nobody else has more than one. Nemil has scored in four straight league games and Chiki
+    leads the Golden Boot race — brilliant, but if either is marked out, injured or suspended, the
+    attack thins fast. The Churchill derby showed the alternative: both goals from set-piece headers
+    by defenders.</p>
+    <span class="ev"><b>Evidence:</b> Chiki 5 + Nemil 4 = 9 of 12 · next-best scorers are Jhingan and Kharbudon with 1 each.</span>
+  </div>
+
+  <div class="point watch">
+    <h3>6. Box discipline — two penalties in one match <span class="tag b">MEDIUM</span></h3>
+    <p>Against Odisha, Tomba Singh dragged Eid down from behind and then Jhingan and Vallejo
+    fouled Aburjania — two penalties in thirty-one minutes. Odisha missed both (Eid high and wide,
+    Everton saved by Bob off the post), but that is luck, not management. Against a colder finisher
+    that match is 3–3 or worse.</p>
+    <span class="ev"><b>Evidence:</b> penalties conceded in 2 of 5 matches · 12 fouls committed in the home loss to Kerala.</span>
+  </div>
+
+  <div class="point">
+    <h3>7. Distribution under press &amp; small game-management slips <span class="tag a">WATCH</span></h3>
+    <p>Bob's shot-stopping has been excellent (penalty save, post saves, five saves at NorthEast),
+    but his passing was intercepted by Gonzalez in Guwahati and two goals beat him through deflections
+    or through his hands. Game management also wobbles: Goa led Odisha 3–1 and were 3–2 within four
+    minutes, and the derby lead/deficit swung twice. The intensity drops in short windows.</p>
+    <span class="ev"><b>Evidence:</b> 3–1 → 3–2 in 4' (9 Dec) · equaliser conceded 9 minutes after levelling was a risk avoided only by Kharbudon's 83' header.</span>
+  </div>
+
+  <h2>What is working <span>strengths worth protecting</span></h2>
+
+  <div class="point">
+    <h3>Viadero bounce <span class="tag a">+5 pts vs prior pace</span></h3>
+    <p>10 points from 5 matches against 5 from 4 before the change. Organisation has improved —
+    two clean sheets, and only the Kerala defeat (by a single goal) in the window.</p>
+  </div>
+  <div class="point">
+    <h3>Never out of a game <span class="tag a">MENTALITY</span></h3>
+    <p>Three of five matches saw Goa fall behind; they came back to win two (Odisha, Churchill) and
+    nearly stole the third (90+4' vs Kerala). Late goals: 83', 90+3', 90+4'. Fitness and belief in
+    the final 15 minutes are real weapons.</p>
+  </div>
+  <div class="point">
+    <h3>Bench decides matches <span class="tag a">DEPTH</span></h3>
+    <p>Viadero's triple half-time change against Mumbai (Ronney, Tariang, Tomba) won the game.
+    Ortíz scored as a sub at Odisha, Kharbudon won the derby as a sub, Feuillassier created the
+    equaliser from the bench. The squad's second XI is productive.</p>
+  </div>
+  <div class="point">
+    <h3>Isak's service &amp; set-piece threat going forward <span class="tag a">WEAPON</span></h3>
+    <p>Isak Vanlalruatfela has three assists in the window (both Goa goals vs Kerala, Chiki's
+    opener at Odisha) from the left. At the other end, Jhingan and Kharbudon have both scored from
+    corners — the same set-piece weakness opponents exploit, Goa can exploit too.</p>
+  </div>
+
+  <h2>Key players <span>the window in numbers</span></h2>
+  <table>
+    <thead><tr><th>Player</th><th>Window output</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td>Chiki Borrego</td><td>5 goals (hat-trick vs Odisha)</td><td style="text-align:left;color:#c9d3dd">League top scorer; also scored the winner vs Mumbai</td></tr>
+      <tr><td>Muhammed Nemil</td><td>4 goals in 4 straight games</td><td style="text-align:left;color:#c9d3dd">1' at NorthEast, decisive in three more; also a corner assist for Jhingan</td></tr>
+      <tr><td>Isak Vanlalruatfela</td><td>3 assists</td><td style="text-align:left;color:#c9d3dd">Left-side creator; both goals vs Kerala came from him</td></tr>
+      <tr><td>Sandesh Jhingan</td><td>1 goal · captain's performances</td><td style="text-align:left;color:#c9d3dd">Derby header, goal-line clearance — and the fouls that gave the Odisha penalty</td></tr>
+      <tr><td>Bob Jackson Raj</td><td>1 clean sheet · penalty save</td><td style="text-align:left;color:#c9d3dd">5 saves vs NorthEast; distribution under press is the risk</td></tr>
+      <tr><td>Jorge Ortíz / Feuillassier</td><td>1 goal + key contributions off the bench</td><td style="text-align:left;color:#c9d3dd">The impact-sub axis Viadero leans on</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Next up <span>FC Goa vs Mohun Bagan · 22 Dec 2026 · 19:30 IST · Fatorda</span></h2>
+  <div class="warn">
+    <b>SCOUTING CHECKLIST — the leaders come to Fatorda.</b><br><br>
+    1. <b>Win the first 15 minutes.</b> Three of five opponents have scored before the 37th. Mohun Bagan,
+    top of the table, will not need asking twice.<br>
+    2. <b>Defend restarts properly.</b> Box marking on corners and throw-in second phases is where
+    goals are coming from — the Jhingan/Kharbudon pairing must own their zones.<br>
+    3. <b>Discipline in the box.</b> Tomba/Jhingan/Vallejo fouls have already given away two pens;
+    Bagan's finishers will convert what Odisha missed.<br>
+    4. <b>Attack the same way they concede.</b> Nemil corners → Jhingan headers, Isak crosses →
+    Chiki. Goa's set-piece threat is the most reliable route against a top side.<br>
+    5. <b>Use the bench early.</b> The triple change against Mumbai and the Ortíz/Kharbudon cameos
+    were the difference — the game may be won after 60'.<br>
+    6. <b>Bob's distribution.</b> Expect a press on the goalkeeper; plan the outlet through Isak
+    rather than playing into it.
+  </div>
+
+  <h2>Sources <span>public match reports,14 Dec 2026</span></h2>
+  <ul class="src">
+    <li><a href="https://khelnow.com/football/indian-football-isl-2026-27-northeast-united-vs-fc-goa-match-report">Khel Now — NorthEast United 0-1 FC Goa (21 Nov)</a></li>
+    <li><a href="https://www.sportsadda.asia/football/news-football/nemil-scored-inside-a-minute-and-viaderos-first-game-in-charge-of-fc-goa-ended-in-a-1-0-win-at-northeast/">SportsAdda — Nemil inside a minute, Viadero's first win</a></li>
+    <li><a href="https://khelnow.com/football/indian-football-isl-kerala-blasters-fc-vs-fc-goa-report">Khel Now — Kerala Blasters 3-2 FC Goa (29 Nov)</a></li>
+    <li><a href="https://www.tribuneindia.com/news/sports/kerala-blasters-clinch-thrilling-3-2-victory-over-fc-goa-in-isl-2026-27/">The Tribune — Kerala Blasters clinch thrilling 3-2 victory</a></li>
+    <li><a href="https://khelnow.com/football/indian-football-isl-2026-27-fc-goa-vs-mumbai-city-fc-key-takeaways">Khel Now — FC Goa 2-0 Mumbai City: key takeaways (5 Dec)</a></li>
+    <li><a href="https://www.indiansuperleague.com/news/chiki-treble-powers-fc-goa-past-odisha-fc-in-eight-goal-thriller">ISL — Chiki treble powers FC Goa past Odisha (9 Dec)</a></li>
+    <li><a href="https://sportstar.thehindu.com/football/indian-football/odisha-vs-fc-goa-score-results-updates-isl-2026-27-goals-chiki-hat-trick-standings-points-table-news/article71796180.ece">Sportstar — Odisha 3-5 FC Goa, Chiki hat-trick</a></li>
+    <li><a href="https://sportstar.thehindu.com/football/indian-football/churchill-brothers-vs-fc-goa-draw-isl-2026-2027-match-report-details/article71811637.ece">Sportstar — Churchill 2-2 FC Goa, Kharbudon rescue (13 Dec)</a></li>
+    <li><a href="https://www.hindustanimes.com/sports/football/fc-goa-fight-back-twice-to-hold-churchill-brothers-in-thrilling-goa-derby-101797174900151.html">Hindustan Times — FC Goa fight back twice in Goa derby</a></li>
+    <li><a href="https://sportstar.thehindu.com/football/indian-football/isl-2026-27-fc-goa-head-coach-angel-viadero-former-eibar-manager-gouramangi-singh-replacement/article71707119.ece">Sportstar — FC Goa appoint Ángel Viadero (16 Nov)</a></li>
+    <li><a href="https://www.sportsadda.asia/football/news-football/fc-goa-have-let-gouramangi-go-after-112-days-and-angel-viadero-is-set-to-start-at-northeast/">SportsAdda — Gouramangi exits after 112 days</a></li>
+    <li><a href="https://www.espn.in/football/team/fixtures/_/id/18003/fc_goa">ESPN — FC Goa fixtures &amp; results, ISL 2026-27</a></li>
+  </ul>
+
+  <footer>
+    <div class="tagline">Data today. <b>Better football tomorrow.</b></div>
+    <div class="pow">Powered by OptiTech India · Opti Analyse internal report · generated 14 Dec 2026</div>
+  </footer>
+
+</div>
+</body>
+</html>

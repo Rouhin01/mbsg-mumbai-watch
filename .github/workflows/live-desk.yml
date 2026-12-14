@@ -7,8 +7,16 @@ on:
         description: Minutes to keep the desk live
         required: false
         default: "170"
+      event:
+        description: ESPN event ID for FC Goa vs Mohun Bagan (blank = auto-resolve for date)
+        required: false
+        default: ""
+      date:
+        description: ESPN date filter YYYYMMDD used when event is blank
+        required: false
+        default: "20261222"
   schedule:
-    - cron: "18 11 13 12 *"
+    - cron: "40 13 22 12 *"
 
 permissions:
   contents: write
@@ -31,4 +39,10 @@ jobs:
       - name: Run desk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python deploy/live_desk.py --minutes "${{ github.event.inputs.minutes || '170' }}" --commit-every 45
+        run: >
+          python deploy/live_desk.py
+          --event "${{ github.event.inputs.event || 'auto' }}"
+          --date "${{ github.event.inputs.date || '20261222' }}"
+          --fixture "fcgoa-mbg-20261222"
+          --minutes "${{ github.event.inputs.minutes || '170' }}"
+          --commit-every 45

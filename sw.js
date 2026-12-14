@@ -1,4 +1,4 @@
-const SHELL = 'opti-analyse-v1';
+const SHELL = 'opti-analyse-v2';
 const ASSETS = ['./', './index.html', './assets/logo_mark.webp', './assets/icon-192.png', './manifest.webmanifest'];
 
 self.addEventListener('install', e => {
