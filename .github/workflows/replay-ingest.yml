@@ -4,16 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       url:
-        description: Finished match video
+        description: Finished match video URL (fill after the FC Goa match)
         required: false
-        default: https://www.youtube.com/watch?v=BFg89hcudy4
+        default: ""
       at:
         description: Match minutes for full-res stills, e.g. 12:30,67:10
         required: false
         default: ""
-  schedule:
-    - cron: "30 13 13 12 *"
-    - cron: "20 14 13 12 *"
 
 permissions:
   contents: write
@@ -38,7 +35,7 @@ jobs:
       - name: Ingest replay
         run: |
           python deploy/replay.py \
-            --url "${{ github.event.inputs.url || 'https://www.youtube.com/watch?v=BFg89hcudy4' }}" \
+            --url "${{ github.event.inputs.url }}" \
             --at "${{ github.event.inputs.at }}"
       - name: Publish
         run: |

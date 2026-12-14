@@ -121,7 +121,7 @@ def push(state_dir: Path, message: str) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--stream", required=True)
-    ap.add_argument("--fixture", default="mcfc-ebfc-20261213")
+    ap.add_argument("--fixture", default="fcgoa-mbg-20261222")
     ap.add_argument("--duration", type=int, default=11400)
     ap.add_argument("--fps", type=float, default=1.0)
     ap.add_argument("--width", type=int, default=640)

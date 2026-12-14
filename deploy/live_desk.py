@@ -17,6 +17,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ESPN = "https://site.api.espn.com/apis/site/v2/sports/soccer/ind.1/summary?event={event}"
+SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/soccer/ind.1/scoreboard?dates={date}"
 UA = {"User-Agent": "OptiAnalyse/1.0 (+internal match desk)"}
 
 
@@ -32,6 +33,20 @@ def fetch(event: str) -> dict:
     req = urllib.request.Request(ESPN.format(event=event), headers=UA)
     with urllib.request.urlopen(req, timeout=20) as r:
         return json.load(r)
+
+
+def resolve_event(date: str) -> str:
+    """Find the FC Goa match id on the given ESPN date (YYYYMMDD)."""
+    req = urllib.request.Request(SCOREBOARD.format(date=date), headers=UA)
+    with urllib.request.urlopen(req, timeout=20) as r:
+        data = json.load(r)
+    for ev in data.get("events") or []:
+        for comp in ev.get("competitions") or []:
+            for c in comp.get("competitors") or []:
+                name = ((c.get("team") or {}).get("displayName") or "").lower()
+                if name in ("fc goa", "goa") or name.startswith("fc goa"):
+                    return str(ev.get("id"))
+    raise SystemExit(f"no FC Goa match found on ESPN for {date} - pass --event manually")
 
 
 def num(v):
@@ -107,11 +122,11 @@ def parse(data: dict) -> dict:
         "clock": clock,
         "period": period,
         "detail": detail,
-        "home": {"name": (home.get("team", {}).get("shortDisplayName") or home.get("team", {}).get("displayName") or "Mumbai City").strip(),
-                 "abbr": home.get("team", {}).get("abbreviation") or "MCFC",
+        "home": {"name": (home.get("team", {}).get("shortDisplayName") or home.get("team", {}).get("displayName") or "FC Goa").strip(),
+                 "abbr": home.get("team", {}).get("abbreviation") or "FCG",
                  "score": num(home.get("score"))},
-        "away": {"name": (away.get("team", {}).get("shortDisplayName") or away.get("team", {}).get("displayName") or "East Bengal").strip(),
-                 "abbr": away.get("team", {}).get("abbreviation") or "EBFC",
+        "away": {"name": (away.get("team", {}).get("shortDisplayName") or away.get("team", {}).get("displayName") or "Mohun Bagan").strip(),
+                 "abbr": away.get("team", {}).get("abbreviation") or "MBG",
                  "score": num(away.get("score"))},
         "stats": stats,
         "events": events,
@@ -168,13 +183,18 @@ def publish(files: dict[str, str], message: str) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--event", default="401925390")
-    ap.add_argument("--fixture", default="mcfc-ebfc-20261213")
+    ap.add_argument("--event", default="auto", help="ESPN event id, or 'auto' to find the FC Goa match on --date")
+    ap.add_argument("--date", default="20261222", help="ESPN date filter YYYYMMDD used when --event is auto")
+    ap.add_argument("--fixture", default="fcgoa-mbg-20261222")
     ap.add_argument("--minutes", type=int, default=180)
     ap.add_argument("--interval", type=int, default=25)
     ap.add_argument("--commit-every", type=int, default=240)
     ap.add_argument("--state", default="state")
     args = ap.parse_args()
+
+    if str(args.event).strip().lower() in ("", "auto"):
+        args.event = resolve_event(args.date)
+        log(f"resolved ESPN event {args.event} for {args.date}")
 
     state = Path(args.state)
     deadline = time.time() + args.minutes * 60
@@ -209,9 +229,9 @@ def main() -> int:
             "frames": 0,
             "fps": 0,
             "width": 0,
-            "title": "Mumbai City vs East Bengal",
+            "title": "FC Goa vs Mohun Bagan Super Giant",
             "updated_utc": utc(),
-            "kickoff_utc": "2026-12-13T11:30:00Z",
+            "kickoff_utc": "2026-12-22T14:00:00Z",
             "events": parsed["events"][-3:],
             "message": f"{phase.title()} {parsed['clock']} - score and event desk live. Video ingest runs on the replay feed.",
         }

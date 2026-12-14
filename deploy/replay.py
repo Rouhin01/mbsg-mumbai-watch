@@ -141,7 +141,7 @@ def main() -> int:
         stills.append({"match": token, "file": p.name, "video_s": round(seconds, 1)})
 
     payload = {
-        "fixture": "mcfc-ebfc-20261213",
+        "fixture": "fcgoa-mbg-20261222",
         "source": args.url,
         "built_utc": utc(),
         "video_minutes": round(total / 60, 1),
